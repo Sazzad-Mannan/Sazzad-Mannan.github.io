@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You've got a love challenge! — Love Calculator</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #FFF8FA;
+    color: #2B1A1F;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    max-width: 420px;
+    width: 100%;
+    background: #fff;
+    border-radius: 24px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(255, 106, 136, 0.18);
+  }
+  .heart { font-size: 56px; line-height: 1; }
+  h1 {
+    font-size: 24px;
+    margin: 16px 0 8px;
+  }
+  p { font-size: 16px; line-height: 1.5; color: #6B4A52; margin: 8px 0; }
+  .score {
+    font-size: 20px;
+    font-weight: 700;
+    color: #E84A7A;
+    margin: 16px 0 4px;
+  }
+  .btn {
+    display: block;
+    margin: 16px auto 0;
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    max-width: 320px;
+  }
+  .btn-app {
+    background: linear-gradient(135deg, #FF6FD8, #FF6A88);
+    color: #fff;
+  }
+  .btn-play {
+    background: #2B1A1F;
+    color: #fff;
+  }
+  .fine { font-size: 13px; color: #9A7B84; margin-top: 20px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="heart">&#10084;</div>
+    <h1 id="title">You've got a love challenge!</h1>
+    <p id="body">Someone challenged you to calculate your love score.</p>
+    <p class="score" id="score"></p>
+    <p id="expiry"></p>
+    <a class="btn btn-app" id="openApp" href="#">Open in app</a>
+    <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.riftech.lovecalculator">Get the app on Google Play</a>
+    <p class="fine">Love Calculator — calculate your love score. Just for fun.</p>
+  </div>
+<script>
+  // All text is set with textContent (never innerHTML): names come from the
+  // link itself and must not be able to inject markup into this page.
+  var params = new URLSearchParams(window.location.search);
+  var from = params.get("from") || "";
+  var score = params.get("score");
+  var exp = params.get("exp");
+  var title = document.getElementById("title");
+  var body = document.getElementById("body");
+  var scoreEl = document.getElementById("score");
+  var expiryEl = document.getElementById("expiry");
+  var openApp = document.getElementById("openApp");
+
+  if (from) {
+    title.textContent = "You've got a love challenge!";
+    body.textContent = from + " challenged you to calculate your love score.";
+  }
+  if (score !== null && score !== "" && score !== "-1") {
+    scoreEl.textContent = "Their score: " + score;
+  } else if (score === "-1") {
+    scoreEl.textContent = "They kept their score secret — calculate yours to find out.";
+  }
+  if (exp) {
+    var d = new Date(parseInt(exp, 10));
+    if (!isNaN(d.getTime())) {
+      expiryEl.textContent = "This challenge expires on " + d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) + ".";
+    }
+  }
+  // Same challenge, custom scheme — opens the app when it is installed.
+  openApp.href = "lovecalculator://challenge" + window.location.search;
+</script>
+</body>
+</html>
