@@ -1,2227 +1,946 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Basic Page Needs
-    ================================================== -->
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sazzad Mannan Rifat — Web &amp; Android App Developer</title>
+<meta name="description" content="Portfolio of Sazzad Mannan Rifat: business websites and web systems (PHP, Laravel, WordPress, React) and Android apps on Google Play (Kotlin, Jetpack Compose). Read real client reviews and explore recent work.">
+<meta name="author" content="Muhammad Sazzad Mannan">
+<meta property="og:title" content="Sazzad Mannan Rifat — Web &amp; Android App Developer">
+<meta property="og:description" content="Websites, business systems and Android apps — built, tested and delivered. See the work and read what clients say.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sazzad-mannan.github.io/">
+<meta name="theme-color" content="#070b14">
+<link rel="apple-touch-icon" sizes="144x144" href="assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14; --bg2:#0b1220; --panel:#101a2e; --panel2:#0d1626;
+  --ink:#eef4ff; --muted:#a7b6cf; --line:rgba(148,184,255,.16);
+  --cyan:#22d3ee; --emerald:#34d399; --violet:#a78bfa; --amber:#fbbf24;
+  --grad:linear-gradient(92deg,var(--cyan),var(--emerald));
+  --radius:18px; --header:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 14px)}
+body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:'Sora',sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1180px,92%);margin:0 auto}
+section{padding:96px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.22em;font-size:.74rem;font-weight:700;color:var(--cyan)}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--grad);border-radius:2px}
+.sec-head{max-width:760px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3rem);margin:14px 0 12px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:.98rem;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--grad);color:#04202b;box-shadow:0 12px 32px rgba(34,211,238,.28)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--cyan)}
+.btn-sm{padding:10px 18px;font-size:.9rem}
+/* Header */
+header{position:fixed;inset:0 0 auto 0;height:var(--header);z-index:100;background:rgba(7,11,20,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:var(--header)}
+.brand{font-size:1.45rem;font-weight:800;letter-spacing:.01em}
+.brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-family:'Inter',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;gap:6px;align-items:center;list-style:none}
+.nav-links a{padding:9px 15px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--muted);transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);background:rgba(34,211,238,.12)}
+.nav-links a.nav-cta{background:var(--grad);color:#04202b;margin-left:8px}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:46px;height:42px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* Hero */
+.hero{position:relative;padding:calc(var(--header) + 74px) 0 84px;background:
+  radial-gradient(900px 480px at 85% -10%,rgba(34,211,238,.20),transparent 60%),
+  radial-gradient(800px 460px at -10% 30%,rgba(167,139,250,.16),transparent 60%),
+  radial-gradient(700px 420px at 55% 115%,rgba(52,211,153,.13),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.avail{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid rgba(52,211,153,.45);border-radius:999px;font-size:.85rem;font-weight:600;color:#a7f3d0;background:rgba(52,211,153,.08)}
+.avail i{width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.3rem);font-weight:800;margin:22px 0 18px}
+.hero-sub{font-size:1.16rem;color:var(--muted);max-width:580px}
+.hero-sub strong{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:640px}
+.stat{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center}
+.stat b{display:block;font-family:'Sora',sans-serif;font-size:1.55rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+/* Hero showcase */
+.showcase{position:relative;min-height:520px}
+.browser-card{position:absolute;left:0;top:26px;width:78%;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 34px 70px rgba(0,0,0,.5);overflow:hidden;transform:rotate(-2deg)}
+.browser-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line)}
+.browser-bar i{width:11px;height:11px;border-radius:50%}
+.browser-bar i:nth-child(1){background:#f87171}.browser-bar i:nth-child(2){background:#fbbf24}.browser-bar i:nth-child(3){background:#34d399}
+.browser-bar em{margin-left:8px;font-style:normal;font-size:.74rem;color:var(--muted);background:rgba(255,255,255,.05);padding:3px 12px;border-radius:999px}
+.browser-body{padding:22px;background:linear-gradient(140deg,#0e2a3a,#0b3b2e)}
+.browser-body h3{font-size:1.25rem;margin-bottom:6px}
+.browser-body p{font-size:.88rem;color:#c8e6dd}
+.mini-rows{margin-top:16px;display:grid;gap:9px}
+.mini-rows span{display:block;height:11px;border-radius:6px;background:rgba(255,255,255,.20)}
+.mini-rows span:nth-child(1){width:82%}.mini-rows span:nth-child(2){width:64%}.mini-rows span:nth-child(3){width:74%}
+.phone-card{position:absolute;right:0;bottom:0;width:196px;background:#0a0f1c;border:1px solid rgba(148,184,255,.3);border-radius:30px;padding:12px;box-shadow:0 34px 70px rgba(0,0,0,.55);transform:rotate(3deg)}
+.phone-screen{border-radius:22px;padding:20px 16px;background:linear-gradient(160deg,#111827,#064e3b);text-align:center;min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.phone-screen .app-ic{width:64px;height:64px;border-radius:18px;background:var(--grad);display:grid;place-items:center;font-family:'Sora',sans-serif;font-weight:800;font-size:1.3rem;color:#04202b}
+.phone-screen h3{font-size:1.02rem}
+.phone-screen p{font-size:.78rem;color:#c8e6dd}
+.play-badge{margin-top:8px;font-size:.72rem;font-weight:700;padding:7px 13px;border-radius:999px;background:#fff;color:#111}
+.float-chip{position:absolute;z-index:3;background:rgba(13,22,38,.94);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:.85rem}
+.float-chip b{display:block;font-size:.95rem}
+.float-chip span{color:var(--muted)}
+.chip-reviews{left:-8px;bottom:56px}
+.chip-reviews .stars{color:var(--amber);letter-spacing:2px}
+.chip-apps{right:6px;top:-6px}
+/* Values / about */
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.value{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:.25s}
+.value:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.5)}
+.value .ic{width:52px;height:52px;border-radius:14px;background:rgba(34,211,238,.12);display:grid;place-items:center;font-size:1.45rem;margin-bottom:16px}
+.value h3{font-size:1.08rem;margin-bottom:8px}
+.value p{color:var(--muted);font-size:.94rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+.about-grid p{color:var(--muted);margin-bottom:16px;font-size:1.02rem}
+.about-grid p strong{color:var(--ink)}
+.skill-group{margin-bottom:22px}
+.skill-group h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.18em;color:var(--cyan);margin-bottom:11px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid var(--line);font-size:.9rem;font-weight:600;transition:.2s}
+.chip:hover{border-color:var(--emerald);color:#a7f3d0;transform:translateY(-2px)}
+/* Services */
+#services{background:var(--bg2)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;overflow:hidden;transition:.25s}
+.service::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad);opacity:0;transition:.25s}
+.service:hover{transform:translateY(-5px);border-color:rgba(52,211,153,.5)}
+.service:hover::before{opacity:1}
+.service .ic{font-size:2rem;margin-bottom:14px}
+.service h3{font-size:1.16rem;margin-bottom:9px}
+.service p{color:var(--muted);font-size:.94rem;margin-bottom:16px}
+.service ul{list-style:none;margin-bottom:20px}
+.service li{font-size:.9rem;color:#cdd9ee;padding:4px 0 4px 24px;position:relative}
+.service li::before{content:"✓";position:absolute;left:2px;color:var(--emerald);font-weight:800}
+.service a{font-weight:700;color:var(--cyan);font-size:.93rem}
+.service a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<style>
+/* Works */
+#works{background:
+  radial-gradient(900px 500px at 100% 0%,rgba(34,211,238,.10),transparent 55%),
+  radial-gradient(800px 500px at 0% 100%,rgba(167,139,250,.10),transparent 55%),var(--bg)}
+.works-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:34px}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.filter-btn{padding:12px 24px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--muted);font:600 .96rem 'Inter',sans-serif;cursor:pointer;transition:.2s}
+.filter-btn:hover{color:var(--ink);border-color:var(--cyan)}
+.filter-btn.active{background:var(--grad);color:#04202b;border-color:transparent;box-shadow:0 10px 26px rgba(34,211,238,.25)}
+.filter-btn .count{opacity:.75;font-size:.85em;margin-left:5px}
+.works-note{color:var(--muted);font-size:.92rem}
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.work{appearance:none;-webkit-appearance:none;background:var(--panel2);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column;text-align:left;color:inherit;font:inherit;width:100%}
+.work:hover{transform:translateY(-7px);border-color:rgba(34,211,238,.55);box-shadow:0 26px 54px rgba(0,0,0,.45)}
+.work.hide{display:none}
+.cover{position:relative;height:196px;padding:22px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 80% -20%,rgba(255,255,255,.28),transparent 60%)}
+.g-emerald{background:linear-gradient(135deg,#022c22,#065f46 55%,#10b981)}
+.g-cyan{background:linear-gradient(135deg,#082f49,#0369a1 55%,#22d3ee)}
+.g-violet{background:linear-gradient(135deg,#2e1065,#7c3aed 55%,#db2777)}
+.g-amber{background:linear-gradient(135deg,#451a03,#b45309 55%,#f59e0b)}
+.g-rose{background:linear-gradient(135deg,#4c0519,#be123c 55%,#fb7185)}
+.g-teal{background:linear-gradient(135deg,#042f2e,#0f766e 55%,#2dd4bf)}
+.g-indigo{background:linear-gradient(135deg,#1e1b4b,#4338ca 55%,#818cf8)}
+.g-slate{background:linear-gradient(135deg,#0f172a,#334155 55%,#64748b)}
+.g-green{background:linear-gradient(135deg,#052e16,#15803d 55%,#4ade80)}
+.g-purple{background:linear-gradient(135deg,#3b0764,#9333ea 55%,#e879f9)}
+.g-orange{background:linear-gradient(135deg,#431407,#ea580c 55%,#fdba74)}
+.g-blue{background:linear-gradient(135deg,#172554,#1d4ed8 55%,#60a5fa)}
+.mock-web{display:block;position:relative;z-index:2;width:82%;background:rgba(7,11,20,.82);border:1px solid rgba(255,255,255,.25);border-radius:12px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.mock-web .bar{display:flex;gap:6px;padding:9px 12px;background:rgba(255,255,255,.08)}
+.mock-web .bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55)}
+.mock-web .body{display:block;padding:16px 18px}
+.mock-web .mono{display:block;font-family:'Sora',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:.04em}
+.mock-web .lines{display:block}
+.mock-web .lines span{display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.28);margin-top:9px}
+.mock-web .lines span:nth-child(1){width:78%}.mock-web .lines span:nth-child(2){width:56%}
+.mock-phone{display:block;position:relative;z-index:2;width:104px;background:#0a0f1c;border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:9px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.mock-phone .screen{border-radius:16px;background:rgba(255,255,255,.10);min-height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 6px;text-align:center}
+.mock-phone .mono{font-family:'Sora',sans-serif;font-weight:800;font-size:1.35rem}
+.mock-phone small{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);font-weight:700}
+.status{position:absolute;z-index:3;top:14px;left:14px;padding:6px 13px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(7,11,20,.78);border:1px solid rgba(255,255,255,.3);color:#fff}
+.status.live{color:#6ee7b7;border-color:rgba(110,231,183,.6)}
+.status.soon{color:#fcd34d;border-color:rgba(252,211,77,.55)}
+.work-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.work-cat{font-size:.74rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+.work-cat.android{color:var(--emerald)}
+.work-body h3{font-size:1.28rem;margin:8px 0 9px}
+.work-body p{color:var(--muted);font-size:.94rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 18px}
+.tag{font-size:.76rem;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#cdd9ee}
+.work-link{font-weight:700;color:var(--cyan);font-size:.94rem}
+.work:hover .work-link{text-decoration:underline}
+/* Reviews */
+#reviews{background:linear-gradient(180deg,#f4f8ff,#e8f2ff);color:#0b1b33}
+#reviews .eyebrow{color:#0369a1}
+#reviews .sec-head p{color:#42577a}
+.reviews-top{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;justify-content:space-between}
+.review-summary{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px}
+.rsum{background:#fff;border:1px solid #d7e6fb;border-radius:16px;padding:18px 24px;box-shadow:0 12px 30px rgba(11,27,51,.07)}
+.rsum b{display:block;font-family:'Sora',sans-serif;font-size:1.6rem;color:#0369a1}
+.rsum span{font-size:.85rem;color:#42577a;font-weight:600}
+.reviews-viewport{overflow:hidden}
+.reviews-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none}
+.reviews-track::-webkit-scrollbar{display:none}
+.review{scroll-snap-align:start;flex:0 0 min(370px,86vw);background:#fff;border:1px solid #d7e6fb;border-radius:20px;padding:30px 28px;box-shadow:0 16px 38px rgba(11,27,51,.08);display:flex;flex-direction:column;position:relative}
+.review::before{content:"\201C";position:absolute;top:2px;right:22px;font-family:'Sora',sans-serif;font-size:5rem;color:#bae6fd;line-height:1}
+.review blockquote{font-size:1.02rem;color:#1c3157;flex:1;position:relative;z-index:1}
+.review-person{display:flex;align-items:center;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid #e3edfb}
+.review-person img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #bae6fd}
+.review-person b{display:block;font-size:1rem}
+.review-person b a:hover{color:#0369a1;text-decoration:underline}
+.review-person span{font-size:.86rem;color:#5b7195}
+.fiverr-badge{margin-left:auto;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#047857;background:#d1fae5;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.reviews-controls{display:flex;gap:12px;align-items:center;margin-top:8px}
+.rev-btn{width:52px;height:52px;border-radius:50%;border:1px solid #bcd7f8;background:#fff;color:#0369a1;font-size:1.3rem;cursor:pointer;transition:.2s;box-shadow:0 10px 24px rgba(11,27,51,.08)}
+.rev-btn:hover{background:#0369a1;color:#fff;transform:translateY(-2px)}
+.reviews-hint{color:#5b7195;font-size:.9rem;margin-left:6px}
+/* Journey */
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative}
+.step .year{font-family:'Sora',sans-serif;font-weight:800;font-size:1.5rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:1.05rem;margin:10px 0 8px}
+.step p{color:var(--muted);font-size:.93rem}
+/* Contact */
+#contact{background:radial-gradient(900px 520px at 50% -10%,rgba(34,211,238,.16),transparent 60%),var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:start}
+.contact-card{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:32px}
+.contact-row{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.contact-row:last-child{border-bottom:none}
+.contact-row .ic{width:50px;height:50px;flex:0 0 50px;border-radius:14px;background:rgba(34,211,238,.12);display:grid;place-items:center;font-size:1.35rem}
+.contact-row b{display:block}
+.contact-row span,.contact-row a.val{color:var(--muted);font-size:.93rem;word-break:break-all}
+.contact-row a.val:hover{color:var(--cyan)}
+form .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:8px}
+.field input,.field textarea,.field select{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:400 1rem 'Inter',sans-serif;transition:.2s}
+.field select option{color:#111}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.form-note{color:var(--muted);font-size:.87rem;margin-top:14px}
+.form-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:6px}
+/* Footer */
+footer{border-top:1px solid var(--line);padding:52px 0 34px;background:#05080f}
+.footer-grid{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:flex-start}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.footer-links a{padding:8px 14px;border-radius:999px;color:var(--muted);font-weight:600;font-size:.93rem}
+.footer-links a:hover{color:var(--ink);background:rgba(34,211,238,.12)}
+.socials{display:flex;gap:11px}
+.socials a{width:46px;height:46px;border-radius:13px;border:1px solid var(--line);display:grid;place-items:center;font-size:1.15rem;transition:.2s;background:rgba(255,255,255,.03)}
+.socials a:hover{transform:translateY(-3px);border-color:var(--cyan);color:var(--cyan)}
+.copyright{margin-top:38px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:90;width:52px;height:52px;border-radius:50%;border:none;background:var(--grad);color:#04202b;font-size:1.3rem;font-weight:800;cursor:pointer;box-shadow:0 16px 36px rgba(34,211,238,.35);opacity:0;pointer-events:none;transform:translateY(14px);transition:.25s}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;z-index:200;background:rgba(3,6,12,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:22px;max-width:640px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 40px 90px rgba(0,0,0,.6);animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.modal-cover{height:170px;position:relative;display:flex;align-items:center;justify-content:center}
+.modal-close{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(7,11,20,.7);color:#fff;font-size:1.15rem;cursor:pointer}
+.modal-body{padding:30px 32px 34px}
+.modal-body h3{font-size:1.7rem;margin:8px 0 12px}
+.modal-body p{color:var(--muted)}
+.modal-body ul{list-style:none;margin:18px 0}
+.modal-body li{padding:5px 0 5px 26px;position:relative;color:#cdd9ee}
+.modal-body li::before{content:"✓";position:absolute;left:2px;color:var(--emerald);font-weight:800}
+.modal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+/* Responsive */
+@media(max-width:1020px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .showcase{min-height:480px;max-width:560px}
+  .values,.journey{grid-template-columns:repeat(2,1fr)}
+  .services,.works-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  section{padding:68px 0}
+  .burger{display:flex}
+  .nav-links{position:absolute;top:var(--header);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:16px 4%;background:rgba(7,11,20,.97);border-bottom:1px solid var(--line);display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 16px}
+  .nav-links a.nav-cta{margin:8px 0 4px;text-align:center}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .services,.works-grid,.values,.journey{grid-template-columns:1fr}
+  .showcase{min-height:440px}
+  .browser-card{width:88%}
+  .phone-card{width:164px}
+  .chip-reviews{bottom:8px;left:0}
+  form .row2{grid-template-columns:1fr}
+  .modal-body{padding:24px 22px 28px}
+}
+</style>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Rifat<span>.</span><small>Sazzad Mannan</small></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+    </ul>
+  </div>
+</header>
 
-    <title>Sazzad Mannan Rifat</title>
-
-    <meta name="description" content="" />
-    <meta name="author" content="Muhammad Sazzad Mannan" />
-    <meta name="keywords" content="Sazzadmannan,sazzadmannanportfolio" />
-
-    <!-- Mobile Specific Metas
-    ================================================== -->
-    <meta name="viewport" content="width=device-width, minimum-scale=1.0" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-
-    <!-- Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Varela"
-      rel="stylesheet"
-    />
-
-    <!-- Favicon
-    ================================================== -->
-    <link
-      rel="apple-touch-icon"
-      sizes="144x144"
-      href="assets/img/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="assets/img/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="assets/img/favicon-16x16.png"
-    />
-    <link rel="icon" sizes="16x16" href="assets/img/favicon.ico" />
-    <link rel="manifest" href="assets/img/manifest.json" />
-    <link
-      rel="mask-icon"
-      href="assets/img/safari-pinned-tab.svg"
-      color="#5bbad5"
-    />
-    <meta name="theme-color" content="#ffffff" />
-
-    <!-- Stylesheets
-    ================================================== -->
-    <!-- Bootstrap core CSS -->
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
-
-    <!-- Font Awesome core CSS -->
-    <link rel="stylesheet" href="assets/css/font-awesome.min.css" />
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css" />
-
-    
-
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-  </head>
-  <body>
-    <!-- Hero Section, Background Image change in css -->
-    <div id="top" class="hero background-overlay">
-      <!-- Name & Description -->
-      <div class="hero-content">
-        <h1>
-          I AM <br />
-          <span style="color: rgb(26, 179, 226)">Sazzad</span>
-          <span style="color: rgb(26, 179, 226)"></span>Mannan
-          <span style="color: rgb(26, 179, 226)">Rifat</span>
-        </h1>
-        <p class="hero-job"><span>A CREATIVE WEB DEVELOPER</span></p>
-        <!-- <p class="hero-job-desc">
-          I STAND ON A SWEET SPOT WHERE DESIGN &amp; CODE INTERSECTS.
-        </p> -->
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="avail"><i></i> Available for new projects</span>
+      <h1>I build <span class="grad-text">websites</span> &amp; <span class="grad-text">Android apps</span> that businesses rely on.</h1>
+      <p class="hero-sub">I'm <strong>Sazzad Mannan Rifat</strong> — a web &amp; Android developer. From company management systems and WordPress websites to Kotlin apps published on Google Play, I design, build, test and deliver complete products.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#works">Explore My Work ↓</a>
+        <a class="btn btn-ghost" href="#reviews">★ Read Client Reviews</a>
       </div>
-      <!-- /.hero-content -->
-
-      <div class="hero-arrow page-scroll home-arrow-down">
-        <a class="" href="#intro"
-          ><i class="fa fa-angle-double-down" aria-hidden="true"></i
-        ></a>
+      <div class="stats">
+        <div class="stat"><b><span data-count="60">0</span>+</b><span>Projects</span></div>
+        <div class="stat"><b><span data-count="31">0</span></b><span>Clients</span></div>
+        <div class="stat"><b><span data-count="20">0</span></b><span>Android Apps</span></div>
+        <div class="stat"><b><span data-count="7200">0</span>+</b><span>Hours of Work</span></div>
       </div>
-      <!-- /.hero-arrow -->
     </div>
-    <!-- /.hero -->
-    <!-- End Hero -->
-
-    <!-- Header -->
-    <header id="masthead" class="site-header">
-      <nav id="primary-navigation" class="site-navigation" data-spy="affix">
-        <div class="container">
-          <div class="navbar-header page-scroll">
-            <button
-              type="button"
-              class="navbar-toggle collapsed"
-              data-toggle="collapse"
-              data-target="#portfolio-perfect-collapse"
-              aria-expanded="false"
-            >
-              <span class="icon-bar"></span>
-              <span class="icon-bar"></span>
-              <span class="icon-bar"></span>
-            </button>
-
-            <!-- Name -->
-            <div class="page-scroll site-logo">
-              <a href="#top">Rifat</a>
-            </div>
-          </div>
-          <!-- /.navbar-header -->
-
-          <div
-            class="main-menu collapse navbar-collapse"
-            id="portfolio-perfect-collapse"
-          >
-            <!-- Navigation -->
-            <ul class="nav navbar-nav navbar-right">
-              <li class="page-scroll"><a href="#top">Home</a></li>
-              <li class="page-scroll"><a href="#intro">Intro</a></li>
-              <li class="page-scroll"><a href="#about">About</a></li>
-              <li class="page-scroll"><a href="#services">Services</a></li>
-              <!-- <li class="page-scroll"><a href="#team">Team</a></li> -->
-              <li class="page-scroll"><a href="#history">History</a></li>
-              <li class="page-scroll"><a href="#works">Works</a></li>
-              <li class="page-scroll"><a href="#contact">Contact</a></li>
-            </ul>
-            <!-- /.navbar-nav -->
-          </div>
-          <!-- /.navbar-collapse -->
-        </div>
-      </nav>
-      <!-- /.primary-navigation -->
-    </header>
-    <!-- /#header -->
-    <!-- End Header -->
-
-    <!-- Main content -->
-    <main id="main" class="site-main">
-      <!-- Hello section -->
-      <section class="site-section section-hello" id="intro">
-        <div class="container">
-          <h2>WELCOME TO MY PORTFOLIO</h2>
-          <p class="section-subtitle"><span>EXPLORE MY WORLD</span></p>
-          <div class="row">
-            <div class="col-sm-4">
-              <div class="main-service text-right">
-                <div class="rectangle">
-                  <i class="fa fa-calendar" aria-hidden="true"></i>
-                </div>
-                <!-- /.rectangle -->
-                <h3>I Meet Deadlines</h3>
-                <p>
-                  Your deadline is the most important value for me. My job is to
-                  make sure the job is done perfectly before the deadline.
-                </p>
-              </div>
-              <!-- /.main-service -->
-              <div class="main-service text-right">
-                <div class="rectangle">
-                  <i class="fa fa-comments" aria-hidden="true"></i>
-                </div>
-                <h3>Communication Is Key</h3>
-                <p>
-                  I am always available to check on your questions and take in
-                  feedback as soon as possibly.
-                </p>
-              </div>
-              <!-- /.main-service -->
-            </div>
-            <div class="col-sm-4">
-              <div class="big-rectangle">
-                <img src="assets/img/john-logo.png" alt="" />
-              </div>
-              <!-- /.big-rectangle -->
-            </div>
-            <div class="col-sm-4">
-              <div class="main-service text-left">
-                <div class="rectangle">
-                  <i class="fa fa-check" aria-hidden="true"></i>
-                </div>
-                <h3>Quality Control</h3>
-                <p>
-                  I test out everything to make sure that your project is fully
-                  functional, cross–browser compatible and meets your
-                  specifications.
-                </p>
-              </div>
-              <!-- /.main-service -->
-              <div class="main-service text-left">
-                <div class="rectangle">
-                  <i class="fa fa-list" aria-hidden="true"></i>
-                </div>
-                <!-- /.rectangle -->
-                <h3>Pixel Perfect</h3>
-                <p>
-                  I develop meaningful digital products and experiences that
-                  matter with design thinking and creative craftsmanship.
-                </p>
-              </div>
-              <!-- /.main-service -->
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- /.section-hello -->
-      <!-- End Hello section -->
-
-      <!-- Quote section -->
-      <section
-        class="section-background section-quote background-overlay text-center"
-      >
-        <div class="container">
-          <p>
-            I make my <span>work look good</span> &amp; have experience in the
-            creation of brand identities for <span>print &amp; web</span>, with
-            a difference.
-          </p>
-        </div>
-      </section>
-      <!-- /.section-quote -->
-      <!-- End Quote section -->
-
-      <!-- About section -->
-      <section class="site-section section-about text-center" id="about">
-        <div class="container">
-          <h2>ABOUT Rifat WORK</h2>
-          <p class="section-subtitle">
-            <span>My goal is to build products and services</span>
-          </p>
-          <div class="row">
-            <div class="col-sm-3 col-xs-6">
-              <div class="feature-about">
-                <div class="medium-rectangle rectangle">
-                  <i class="fa fa-laptop" aria-hidden="true"></i>
-                </div>
-                <!-- /.rectangle -->
-                <h3>Website Design & Development</h3>
-                <p>
-                I specialize in website design and development, creating modern, responsive, and user-friendly websites. My focus is on clean layouts, smooth navigation, and optimized performance to deliver the best user experience. I work with front-end technologies like <b>HTML</b>, <b>CSS</b>, <b>JavaScript</b>, <b>Bootstrap</b>, <b>jQuery</b> and frameworks, along with back-end tools such as <b>PHP</b>, <b>Laravel</b>, <b>Codeigniter</b> and <b>MySQL</b>.I also have expertise in moder javascript frameworks like <b>React.js</b>, <b>Express.js</b>, <b>Next.js</b> and <b>MongoDB</b>. I also develop custom <b>WordPress themes and plugins</b>, custom features, integrate APIs, and ensure mobile compatibility. Every project is built with attention to detail, scalability, and client needs in mind.
-                </p>
-              </div>
-              <!-- /.feature-about -->
-            </div>
-            <div class="col-sm-3 col-xs-6">
-              <div class="feature-about">
-                <div class="medium-rectangle rectangle">
-                  <i class="fa fa-globe" aria-hidden="true"></i>
-                </div>
-                <!-- /.rectangle -->
-                <h3>Web Domain and Hosting</h3>
-                <p>
-               I provide reliable domain and web hosting services with fast, secure, and scalable solutions. My services cover everything from domain registration and hosting setup to performance optimization and ongoing support. I focus on delivering seamless uptime, strong security measures, and smooth website performance so businesses can stay online without interruption. Each hosting plan is tailored to client requirements, ensuring the right balance of speed, storage, and reliability.
-              </p>
-              </div>
-              <!-- /.feature-about -->
-            </div>
-
-              <div class="col-sm-3 col-xs-6">
-              <div class="feature-about">
-                <div class="medium-rectangle rectangle">
-                  <i class="fa fa-sitemap" aria-hidden="true"></i>
-                </div>
-                <!-- /.rectangle -->
-                <h3>API Development</h3>
-                <p>
-                I develop secure, scalable, and high-performance APIs that connect applications, websites, and third-party services. My APIs are built with clean architecture, optimized endpoints, and clear documentation to simplify integration. I focus on delivering efficient data exchange, strong authentication, and reliable functionality. Whether it’s RESTful services, payment gateways, or custom integrations, my API solutions are designed for scalability, security, and long-term performance.
-              </p>
-              </div>
-              <!-- /.feature-about -->
-            </div>
-
-            <div class="col-sm-3 col-xs-6">
-              <div class="feature-about">
-                <div class="medium-rectangle rectangle">
-                  <i class="fa fa-android" aria-hidden="true"></i>
-                </div>
-                <!-- /.rectangle -->
-                <h3>Android App Development</h3>
-                <p>
-                I create Android applications with a focus on clean UI, smooth functionality, and user-friendly experiences. My expertise includes building custom video players, productivity tools, utility apps, and interactive games tailored for global audiences. Each app is optimized for performance across different devices, ensuring responsiveness, scalability, and long-term usability. I also integrate modern Android features such as custom gestures, offline support, and third-party APIs to deliver a complete mobile experience.
-              </p>
-              </div>
-              <!-- /.feature-about -->
-            </div>
-          
-          </div>
-        </div>
-      </section>
-      <!-- /.section-about -->
-      <!-- End About section -->
-
-      <!-- Skills section -->
-      <section class="site-section section-skills">
-        <div class="container">
-          <div class="row">
-            <div class="col-sm-6">
-              <h2>Introduction video</h2>
-              <iframe
-                src="https://player.vimeo.com/video/158928871"
-                width="100%"
-                height="280"
-                frameborder="0"
-                webkitallowfullscreen
-                mozallowfullscreen
-                allowfullscreen
-              ></iframe>
-            </div>
-            <div class="col-sm-6">
-              <h2>SKILLS I GOT</h2>
-              <div class="progress-group">
-                <p>HTML & CSS</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="100"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-                <div class="progress-group">
-                <p>JavaScript</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="85"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-              <div class="progress-group">
-                <p>Bootstrap</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="100"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-              
-              <div class="progress-group">
-                <p>jQuery</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="90"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-              <div class="progress-group">
-                <p>PHP</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="100"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-              <div class="progress-group">
-                <p>LARAVEL</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="75"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-              <div class="progress-group">
-                <p>Codeigniter</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="85"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-              <div class="progress-group">
-                <p>MySQL</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="100"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-              <div class="progress-group">
-                <p>React.js</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="60"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-              <div class="progress-group">
-                <p>Express.js</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="70"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-              <div class="progress-group">
-                <p>Next.js</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="80"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-              <div class="progress-group">
-                <p>Node.js</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="75"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-              <div class="progress-group">
-                <p>MongoDB</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="70"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-              <div class="progress-group">
-                <p>Android</p>
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    data-transitiongoal="75"
-                  ></div>
-                </div>
-                <!-- /.progress -->
-              </div>
-              <!-- /.progress-group -->
-
-              
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- /.section-skills -->
-      <!-- End Skills section -->
-
-      <!-- Counters section -->
-      <section class="site-section section-counters text-center">
-        <div class="container">
-          <div class="row">
-            <div class="col-sm-2 col-xs-6 col-sm-offset-1">
-              <div class="counter">
-                <div class="rectangle medium-rectangle">
-                  <i class="fa fa-trophy" aria-hidden="true"></i>
-                  <span class="counter-start" data-to="60" data-speed="2000"
-                    >60</span
-                  >
-                </div>
-                <!-- /.rectangle -->
-                <p>Projects</p>
-              </div>
-              <!-- /.counter -->
-            </div>
-            <div class="col-sm-2 col-xs-6">
-              <div class="counter">
-                <div class="rectangle medium-rectangle">
-                  <i class="fa fa-user" aria-hidden="true"></i>
-                  <span class="counter-start" data-to="31" data-speed="2000"
-                    >31</span
-                  >
-                </div>
-                <!-- /.rectangle -->
-                <p>Clients</p>
-              </div>  
-              <!-- /.counter -->
-            </div>
-            <div class="col-sm-2 col-xs-6">
-              <div class="counter">
-                <div class="rectangle medium-rectangle">
-                  <i class="fa fa-wordpress" aria-hidden="true"></i>
-                  <span class="counter-start" data-to="10" data-speed="2000"
-                    >10</span
-                  >
-                </div>
-                <!-- /.rectangle -->
-                <p>Wordpress Themes</p>
-              </div>
-              <!-- /.counter -->
-            </div>
-            <div class="col-sm-2 col-xs-6">
-              <div class="counter">
-                <div class="rectangle medium-rectangle">
-                  <i class="fa fa-paper-plane" aria-hidden="true"></i>
-                  <span class="counter-start" data-to="8" data-speed="2000"
-                    >8</span
-                  >
-                </div>
-                <!-- /.rectangle -->
-                <p>Plugins</p>
-              </div>
-              <!-- /.counter -->
-            </div>
-            <div class="col-sm-2 col-xs-6">
-              <div class="counter">
-                <div class="rectangle medium-rectangle">
-                  <i class="fa fa-sitemap" aria-hidden="true"></i>
-                  <span class="counter-start" data-to="10" data-speed="2000"
-                    >10</span
-                  >
-                </div>
-                <!-- /.rectangle -->
-                <p>Api</p>
-              </div>
-              <!-- /.counter -->
-            </div>
-            <div class="col-sm-2 col-xs-6">
-              <div class="counter">
-                <div class="rectangle medium-rectangle">
-                  <i class="fa fa-globe" aria-hidden="true"></i>
-                  <span class="counter-start" data-to="16" data-speed="2000"
-                    >16</span
-                  >
-                </div>
-                <!-- /.rectangle -->
-                <p>Domain & Hosting Setup/Transfered</p>
-              </div>
-              <!-- /.counter -->
-            </div>
-            <div class="col-sm-2 col-xs-6">
-              <div class="counter">
-                <div class="rectangle medium-rectangle">
-                  <i class="fa fa-android" aria-hidden="true"></i>
-                  <span class="counter-start" data-to="20" data-speed="2000"
-                    >20</span
-                  >
-                </div>
-                <!-- /.rectangle -->
-                <p>Android Apps</p>
-              </div>
-              <!-- /.counter -->
-            </div>
-            <div class="col-sm-2 col-xs-6">
-              <div class="counter">
-                <div class="rectangle medium-rectangle">
-                  <i class="fa fa-clock-o" aria-hidden="true"></i>
-                  <span class="counter-start" data-to="7200" data-speed="2000"
-                    >7200</span
-                  >
-                </div>
-                <!-- /.rectangle -->
-                <p>Hours of work</p>
-              </div>
-              <!-- /.counter -->
-            </div>
-            <div class="col-sm-2 col-xs-12">
-              <div class="counter">
-                <div class="rectangle medium-rectangle">
-                  <i class="fa fa-coffee" aria-hidden="true"></i>
-                  <span class="counter-start" data-to="256" data-speed="2000"
-                    >256</span
-                  >
-                </div>
-                <!-- /.rectangle -->
-                <p>Cups of coffee</p>
-              </div>
-              <!-- /.counter -->
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- /.section-counters -->
-      <!-- End Counters section -->
-
-      <!-- Services section -->
-      <section class="site-section section-services" id="services">
-        <div class="container-fluid">
-          <h2>SERVICES I OFFER</h2>
-          <p class="section-subtitle">
-            <span>Exceptional level of service</span>
-          </p>
-        </div>
-
-        <div class="container">
-          <div class="carousel slide" id="services-carousel">
-            <div class="item-controls text-center">
-              <a
-                href="#services-carousel"
-                class="left btn carousel-control"
-                data-slide="prev"
-                ><i class="fa fa-angle-left" aria-hidden="true"></i>
-              </a>
-              <a
-                href="#services-carousel"
-                class="right btn carousel-control"
-                data-slide="next"
-                ><i class="fa fa-angle-right" aria-hidden="true"></i>
-              </a>
-            </div>
-            <!-- /.item-controls -->
-
-            <div class="carousel-indicators nav-tabs text-center">
-              <a
-                data-target="#services-carousel"
-                href="#"
-                data-slide-to="0"
-                class="active"
-              >
-                <div class="col-xs-4 col-sm-fifth">
-                  <div class="service">
-                    <div class="rectangle">
-                      <i class="fa fa-laptop" aria-hidden="true"></i>
-                    </div>
-                    <p class="hidden-xs">Website Design & Development</p>
-                  </div>
-                </div> </a
-              ><!-- /.item -->
-              <a data-target="#services-carousel" href="#" data-slide-to="1">
-                <div class="col-xs-4 col-sm-fifth">
-                  <div class="service">
-                    <div class="rectangle">
-                      <i class="fa fa-globe" aria-hidden="true"></i>
-                    </div>
-                    <p class="hidden-xs"> Web Domain & Hosting </p>
-                  </div>
-                </div> </a
-              ><!-- /.item -->
-              <a data-target="#services-carousel" href="#" data-slide-to="2">
-                <div class="col-xs-4 col-sm-fifth">
-                  <div class="service">
-                    <div class="rectangle">
-                      <i class="fa fa-sitemap" aria-hidden="true"></i>
-                    </div>
-                    <p class="hidden-xs">API Development</p>
-                  </div>
-                </div> </a
-              ><!-- /.item -->
-              <a data-target="#services-carousel" href="#" data-slide-to="3">
-                <div class="col-xs-4 col-sm-fifth">
-                  <div class="service">
-                    <div class="rectangle">
-                      <i class="fa fa-android" aria-hidden="true"></i>
-                    </div>
-                    <p class="hidden-xs">Android App Development</p>
-                  </div>
-                </div> </a
-              ><!-- /.item -->
-              <a data-target="#services-carousel" href="#" data-slide-to="4">
-                <div class="col-xs-4 col-sm-fifth">
-                  <div class="service">
-                    <div class="rectangle">
-                      <i class="fa fa-twitter" aria-hidden="true"></i>
-                    </div>
-                    <p class="hidden-xs">Social Media</p>
-                  </div>
-                </div> </a
-              ><!-- /.item -->
-            </div>
-            <!-- /.carousel-indicators -->
-
-            <div class="carousel-inner">
-              <!-- Item 1 -->
-              <div id="item1" class="item tab-pane active">
-                <div class="row">
-                  <div class="col-md-5">
-                    <div class="service-info">
-                      <h3 class="service-title">Website Design & Development</h3>
-                      <p>
-                        Decorations don’t drive home messages. Content does.
-                        Reducing text-based content to a visual design element
-                        (the shape of the text) can result in bloated and
-                        unrealistic client expectations once real data replaces
-                        the dummy content. We allow our design decisions to be
-                        dictated by the on-page content and messaging, and often
-                        our designers use the actual content to inspire
-                        interesting elements that might not have been conceived
-                        without it
-                      </p>
-                    </div>
-                  </div>
-                  <div class="col-md-7">
-                    <img
-                      src="assets/img/web-design.jpg"
-                      class="img-responsive"
-                      alt=""
-                    />
-                  </div>
-                </div>
-              </div>
-              <!-- /.item -->
-              <!-- Item 2 -->
-              <div id="item2" class="item tab-pane">
-                <div class="row">
-                  <div class="col-md-5">
-                    <div class="service-info">
-                      <h3 class="service-title">Web Domain & Hosting </h3>
-                      <p>
-                        Once we have come up with a unique design and have
-                        finalized the textures and graphics to be added, the
-                        next step is to make it all come together. And that is
-                        what we aim to achieve at our web development agency
-                        India. Only a professionally designed website can
-                        justify the uniqueness of your idea and this is a fact
-                        clearly understood by our team.
-                      </p>
-
-                      <p>
-                        While a good design can impress the users, it is the
-                        codes and development process that ensures that your
-                        target users will find the browsing experience equally
-                        amazing as your design.
-                      </p>
-                    </div>
-                  </div>
-                  <div class="col-md-7">
-                    <img
-                      src="assets/img/web-development.jpg"
-                      class="img-responsive"
-                      alt=""
-                    />
-                  </div>
-                </div>
-              </div>
-              <!-- /.item -->
-              <!-- Item 3 -->
-              <div id="item3" class="item tab-pane">
-                <div class="row">
-                  <div class="col-md-5">
-                    <div class="service-info">
-                      <h3 class="service-title">API Development</h3>
-                      <p>
-                        With an increasing importance being given to smart
-                        phones, and mobile apps, it has become immensely
-                        important to include app development as part of web
-                        design services. Our team is known to provide excellent
-                        and extraordinary apps that are unique in every way. All
-                        the apps developed by our team are based on providing
-                        interesting features combined with enhanced
-                        functionality. With a mobile app in place, you can
-                        increase the reach of your brand and broaden its
-                        horizons too. You can have an easy to use professional
-                        app created that provides ease of functionality and an
-                        amazing appeal.
-                      </p>
-                    </div>
-                  </div>
-                  <div class="col-md-7">
-                    <img
-                      src="assets/img/mobile-development.jpg"
-                      class="img-responsive"
-                      alt=""
-                    />
-                  </div>
-                </div>
-              </div>
-              <!-- /.item -->
-              <!-- Item 4 -->
-              <div id="item4" class="item tab-pane">
-                <div class="row">
-                  <div class="col-md-5">
-                    <div class="service-info">
-                      <h3 class="service-title">Android App Development</h3>
-                      <p>
-                        Search engine optimization (SEO) is the process of
-                        improving the visibility of a web site in search
-                        engines. Consumer puts a lot of trust in search engines
-                        to find what they need. Google receives 34,000 searches
-                        per second. Those searches involve finding products,
-                        reviewing brands, and looking up business locations.
-                      </p>
-                    </div>
-                  </div>
-                  <div class="col-md-7">
-                    <img
-                      src="assets/img/seo-optimization.jpg"
-                      class="img-responsive"
-                      alt=""
-                    />
-                  </div>
-                </div>
-              </div>
-              <!-- /.item -->
-              <!-- Item 5 -->
-              <div id="item5" class="item tab-pane">
-                <div class="row">
-                  <div class="col-md-5">
-                    <div class="service-info">
-                      <h3 class="service-title">Social Media</h3>
-                      <p>
-                        Social Media, has become an essential tool of marketing
-                        an online business. It gives you a platform to interact
-                        and inform people about yourself and your brand. The
-                        concept of social media basically refers to the task of
-                        promoting websites or business through social media
-                        platforms..
-                      </p>
-                    </div>
-                  </div>
-                  <div class="col-md-7">
-                    <img
-                      src="assets/img/social-media.jpg"
-                      class="img-responsive"
-                      alt=""
-                    />
-                  </div>
-                </div>
-              </div>
-              <!-- /.item -->
-            </div>
-            <!-- /.carousel-inner -->
-          </div>
-          <!-- /.carousel -->
-        </div>
-      </section>
-      <!-- /.section-services -->
-      <!-- End Services section -->
-
-      <!-- Reviews section -->
-      <section class="site-section section-reviews text-center">
-        <div class="container">
-          <h2>Client Reviews</h2>
-          <p class="section-subtitle">
-            <span>MY CLIENTS LOVE ME! READ WHAT THEY HAVE TO SAY</span>
-          </p>
-        </div>
-
-        <div class="blue-bg">
-          <div class="container">
-            <div class="review-carousel">
-              <!-- Review 1 -->
-              <div class="review">
-                <div class="rectangle">
-                  <a href="https://www.fiverr.com/marjet123" target="_blank"
-                    ><img src="assets/img/client1.webp" class="img-res" alt=""
-                  /></a>
-                </div>
-                <p>
-                  He is perfect! He did exactly what I asked and as the example
-                  I send. Furthermore, he worked for the first time with click
-                  funnels and was able to manage perfectly. Everything works as
-                  expected. Im going to order for another task right away!
-                  Legend
-                </p>
-                <div class="review-author">
-                  <a href="https://www.fiverr.com/marjet123" target="_blank"
-                    ><h3>marjet123</h3></a
-                  >
-
-                  <p>
-                    <img src="assets/img/indo_flag.png" width="20px" alt="" />
-                    Indonesia
-                  </p>
-                  <!--  -->
-                </div>
-                <!-- /.review-author -->
-              </div>
-              <!-- /.review -->
-
-              <!-- Review 4 -->
-              <div class="review">
-                <div class="rectangle">
-                  <a href="https://www.fiverr.com/jameskimani00" target="_blank"
-                    ><img src="assets/img/client5.jpg" class="img-res" alt=""
-                  /></a>
-                </div>
-                <p>good job 👏 thanks for your help</p>
-                <div class="review-author">
-                  <a href="https://www.fiverr.com/jameskimani00" target="_blank"
-                    ><h3>jameskimani00</h3></a
-                  >
-
-                  <p>
-                    <img src="assets/img/usa_flag.png" width="20px" alt="" />
-                    USA
-                  </p>
-                  
-                </div>
-                <!-- /.review-author -->
-              </div>
-              <!-- /.review -->
-
-              <!-- Review 2 -->
-              <div class="review">
-                <div class="rectangle">
-                  <a href="https://www.fiverr.com/best1411" target="_blank"
-                    ><img src="assets/img/client2.webp" class="img-res" alt=""
-                  /></a>
-                </div>
-                <p>
-                  He is a great developer and solved all i wanted. If you want a
-                  great work i really recommend him. Thank you very much.
-                </p>
-                <div class="review-author">
-                  <a href="https://www.fiverr.com/best1411" target="_blank"
-                    ><h3>best1411</h3></a
-                  >
-                  <p>
-                    <img
-                      src="assets/img/austria_flag.png"
-                      width="20px"
-                      alt=""
-                    />
-                    Austria
-                  </p>
-                  
-                </div>
-                <!-- /.review-author -->
-              </div>
-              <!-- /.review -->
-
-              <!-- Review 3 -->
-              <div class="review">
-                <div class="rectangle">
-                  <a href="https://www.fiverr.com/pureesmond" target="_blank"
-                    ><img src="assets/img/client4.webp" class="img-res" alt=""
-                  /></a>
-                </div>
-                <p>
-                  Rifat is very good at his work and Delivered everything and
-                  more. Would recommend him if you need any php, mysql work
-                  done.
-                </p>
-                <div class="review-author">
-                  <a href="https://www.fiverr.com/pureesmond" target="_blank"
-                    ><h3>pureesmond</h3></a
-                  >
-                  <p>
-                    <img src="assets/img/singa_flag.png" width="20px" alt="" />
-                    Singapur
-                  </p>
-                  
-                </div>
-                <!-- /.review-author -->
-              </div>
-              <!-- /.review -->
-
-              <!-- Review 3 -->
-              <div class="review">
-                <div class="rectangle">
-                  <a href="https://www.fiverr.com/mrjasonmbrown" target="_blank"
-                    ><img src="assets/img/client3.webp" class="img-res" alt=""
-                  /></a>
-                </div>
-                <p>Great communication and works swiftly.</p>
-                <div class="review-author">
-                  <a href="https://www.fiverr.com/mrjasonmbrown" target="_blank"
-                    ><h3>mrjasonmbrown</h3></a
-                  >
-                  <p>
-                    <img src="assets/img/usa_flag.png" width="20px" alt="" />
-                    USA
-                  </p>
-                  
-                </div>
-                <!-- /.review-author -->
-              </div>
-              <!-- /.review -->
-
-              <!-- Review 1.2 -->
-              <div class="review">
-                <div class="rectangle">
-                  <a href="https://www.fiverr.com/marjet123" target="_blank"
-                    ><img src="assets/img/client1.webp" class="img-res" alt=""
-                  /></a>
-                </div>
-                <p>
-                  Epic work as always! Very fast response and helped with custom
-                  issues
-                </p>
-                <div class="review-author">
-                  <a href="https://www.fiverr.com/marjet123" target="_blank"
-                    ><h3>marjet123</h3></a
-                  >
-                  <p>
-                    <img src="assets/img/indo_flag.png" width="20px" alt="" />
-                    Indonesia
-                  </p>
-                  
-                </div>
-                <!-- /.review-author -->
-              </div>
-              <!-- /.review -->
-
-              <!-- Review 1.3 -->
-              <div class="review">
-                <div class="rectangle">
-                  <a
-                    href="https://www.fiverr.com/zeta2reticullan"
-                    target="_blank"
-                    ><img src="assets/img/clie.webp" class="img-res" alt=""
-                  /></a>
-                </div>
-                <p>Very quick and competent coder</p>
-                <div class="review-author">
-                  <a
-                    href="https://www.fiverr.com/zeta2reticullan"
-                    target="_blank"
-                    ><h3>zeta2reticullan</h3></a
-                  >
-                  <p>
-                    <img src="assets/img/uk.png" width="20px" alt="" />
-                    United Kingdom
-                  </p>
-                  
-                </div>
-                <!-- /.review-author -->
-              </div>
-              <!-- /.review -->
-
-              <!-- Review 1.3 -->
-              <div class="review">
-                <div class="rectangle">
-                  <a href="https://www.fiverr.com/marjet123" target="_blank"
-                    ><img src="assets/img/client1.webp" class="img-res" alt=""
-                  /></a>
-                </div>
-                <p>
-                  Great work making the website responsive and installing Google
-                  Analytics pixels.
-                </p>
-                <div class="review-author">
-                  <a href="https://www.fiverr.com/marjet123" target="_blank"
-                    ><h3>marjet123</h3></a
-                  >
-                  <p>
-                    <img src="assets/img/indo_flag.png" width="20px" alt="" />
-                    Indonesia
-                  </p>
-                  
-                </div>
-                <!-- /.review-author -->
-              </div>
-              <!-- /.review -->
-
-              <!-- Review 2.1 -->
-              <div class="review">
-                <div class="rectangle">
-                  <a href="https://www.fiverr.com/best1411" target="_blank"
-                    ><img src="assets/img/client2.webp" class="img-res" alt=""
-                  /></a>
-                </div>
-                <p>Great work as always.</p>
-                <div class="review-author">
-                  <a href="https://www.fiverr.com/best1411" target="_blank"
-                    ><h3>best1411</h3></a
-                  >
-                  
-                </div>
-                <!-- /.review-author -->
-              </div>
-              <!-- /.review -->
-            </div>
-            <!-- /.review-carousel -->
-          </div>
-        </div>
-      </section>
-      <!-- /.section-reviews -->
-      <!-- End Reviews section -->
-
-      <!-- Team section -->
-      <!-- <section  class="site-section section-team" id="team">
-        <div class="container">
-          <h2>MEET MY TEAM</h2>
-          <p class="section-subtitle">
-            <span>This is the team that is working with me</span>
-          </p>
-
-          <div class="team">
-            <div class="row">
-             
-              <div class="col-md-3 col-xs-6">
-                <div class="team-member">
-                  <div class="flipper">
-                    <div class="team-member-front">
-                      <div class="team-member-thumb">
-                        <img
-                          src="assets/img/employee-1.jpg"
-                          class="img-res"
-                          alt=""
-                        />
-                      </div>
-                     
-                      <p class="team-member-front-name">DIANA JOHNSON</p>
-                    </div>
-                  
-                    <div class="team-member-back">
-                      <div class="team-member-info">
-                        <h3 class="team-member-back-name">DIANA JOHNSON</h3>
-                        <p class="team-member-back-position">Web Designer</p>
-                        <p class="team-member-back-info">
-                          Curabitur nulla odio bibendum sit amet facilisis sed
-                          lobortis id, just Donec ollic itudin facil isis nulla.
-                          Donec eget ligula.
-                        </p>
-                        <div class="social-icons small">
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-facebook"></i
-                          ></a>
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-twitter"></i
-                          ></a>
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-linkedin"></i
-                          ></a>
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-dribbble"></i
-                          ></a>
-                        </div>
-                      </div>
-                      
-                    </div>
-                  
-                  </div>
-                </div>
-               
-              </div>
-              
-              <div class="col-md-3 col-xs-6">
-                <div class="team-member">
-                  <div class="flipper">
-                    <div class="team-member-front">
-                      <div class="team-member-thumb">
-                        <img
-                          src="assets/img/employee-2.jpg"
-                          class="img-res"
-                          alt=""
-                        />
-                      </div>
-                      
-                      <p class="team-member-front-name">ADAM HENRY</p>
-                    </div>
-                    
-                    <div class="team-member-back">
-                      <div class="team-member-info">
-                        <h3 class="team-member-back-name">ADAM HENRY</h3>
-                        <p class="team-member-back-position">Web Developer</p>
-                        <p class="team-member-back-info">
-                          Curabitur nulla odio bibendum sit amet facilisis sed
-                          lobortis id, just Donec ollic itudin facil isis nulla.
-                          Donec eget ligula.
-                        </p>
-                        <div class="social-icons small">
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-facebook"></i
-                          ></a>
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-twitter"></i
-                          ></a>
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-linkedin"></i
-                          ></a>
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-dribbble"></i
-                          ></a>
-                        </div>
-                      </div>
-                      
-                    </div>
-                    
-                  </div>
-                </div>
-                
-              </div>
-              
-              <div class="col-md-3 col-xs-6">
-                <div class="team-member">
-                  <div class="flipper">
-                    <div class="team-member-front">
-                      <div class="team-member-thumb">
-                        <img
-                          src="assets/img/employee-3.jpg"
-                          class="img-res"
-                          alt=""
-                        />
-                      </div>
-                      
-                      <p class="team-member-front-name">ROBERT DOE</p>
-                    </div>
-                    
-                    <div class="team-member-back">
-                      <div class="team-member-info">
-                        <h3 class="team-member-back-name">ROBERT DOE</h3>
-                        <p class="team-member-back-position">
-                          Mobile APP Developer
-                        </p>
-                        <p class="team-member-back-info">
-                          Curabitur nulla odio bibendum sit amet facilisis sed
-                          lobortis id, just Donec ollic itudin facil isis nulla.
-                          Donec eget ligula.
-                        </p>
-                        <div class="social-icons small">
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-facebook"></i
-                          ></a>
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-twitter"></i
-                          ></a>
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-linkedin"></i
-                          ></a>
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-dribbble"></i
-                          ></a>
-                        </div>
-                      </div>
-                      
-                    </div>
-                    
-                  </div>
-                </div>
-                
-              </div>
-              
-              <div class="col-md-3 col-xs-6">
-                <div class="team-member">
-                  <div class="flipper">
-                    <div class="team-member-front">
-                      <div class="team-member-thumb">
-                        <img
-                          src="assets/img/employee-4.jpg"
-                          class="img-res"
-                          alt=""
-                        />
-                      </div>
-                      
-                      <p class="team-member-front-name">JULIA BROWN</p>
-                    </div>
-                    
-                    <div class="team-member-back">
-                      <div class="team-member-info">
-                        <h3 class="team-member-back-name">JULIA BROWN</h3>
-                        <p class="team-member-back-position">Seo Specialist</p>
-                        <p class="team-member-back-info">
-                          Curabitur nulla odio bibendum sit amet facilisis sed
-                          lobortis id, just Donec ollic itudin facil isis nulla.
-                          Donec eget ligula.
-                        </p>
-                        <div class="social-icons small">
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-facebook"></i
-                          ></a>
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-twitter"></i
-                          ></a>
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-linkedin"></i
-                          ></a>
-                          <a href="#" class="rectangle"
-                            ><i class="fa fa-dribbble"></i
-                          ></a>
-                        </div>
-                      </div>
-                      
-                    </div>
-                    
-                  </div>
-                </div>
-                
-              </div>
-            </div>
-          </div>
-          
-        </div>
-      </section> -->
-      <!-- /.section-team -->
-      <!-- End Team section -->
-
-      <!-- History section -->
-      <section class="section-history" id="history">
-        <div class="container">
-          <div class="text-center section-diff-title">
-            <h2>A Look Back At My History</h2>
-            <p>This my Education and Experience</p>
-          </div>
-          <!-- Timeline -->
-          <ul class="timeline">
-            <!-- Timeline badge -->
-            <li class="timeline-start">
-              <div class="rectangle"><span>2016</span></div>
-            </li>
-            <!-- /.timeline-start -->
-
-            <!-- Timeline job & description  -->
-            <li>
-              <div class="rectangle timeline-rectangle"></div>
-              <div class="timeline-panel">
-                <div class="timeline-heading">
-                  <div class="timeline-date">
-                    <p>13 sep</p>
-                  </div>
-                  <!-- /.timeline-date -->
-                  <div class="timeline-position">
-                    <p>Web design &amp; Development</p>
-                  </div>
-                  <!-- /.timeline-position -->
-                </div>
-                <!-- /.timeline-heading -->
-                <div class="timeline-body">
-                  <div class="timeline-body-thumb">
-                    <img
-                      src="assets/img/timeline-img.jpg"
-                      class="img-res"
-                      alt=""
-                    />
-                  </div>
-                  <!-- /.timeline-body-thumb -->
-                  <p>Designing and developing a Wordpress Website</p>
-                </div>
-                <!-- /.timeline-body -->
-              </div>
-              <!-- /.timeline-panel -->
-            </li>
-
-            <!-- Timeline badge -->
-            <li class="timeline-start">
-              <div class="rectangle"><span>2017</span></div>
-            </li>
-            <!-- /.timeline-start -->
-
-            <!-- Timeline job & description, inverted  -->
-            <li class="timeline-inverted">
-              <div class="rectangle timeline-rectangle"></div>
-              <div class="timeline-panel">
-                <div class="timeline-heading">
-                  <div class="timeline-position">
-                    <p>Web Design</p>
-                  </div>
-                  <!-- /.timeline-position -->
-                  <div class="timeline-date">
-                    <p>5 Jan</p>
-                  </div>
-                  <!-- /.timeline-date -->
-                </div>
-                <!-- /.timeline-heading -->
-                <div class="timeline-body">
-                  <div class="timeline-body-thumb">
-                    <img
-                      src="assets/img/timeline-img.jpg"
-                      class="img-res"
-                      alt=""
-                    />
-                  </div>
-                  <!-- /.timeline-body-thumb -->
-                  <p>Designing a solution for mobile app</p>
-                </div>
-                <!-- /.timeline-body -->
-              </div>
-              <!-- /.timeline-panel -->
-            </li>
-            <!-- /.timeline-inverted -->
-
-            <!-- Timeline job & description  -->
-            <li>
-              <div class="rectangle timeline-rectangle"></div>
-              <div class="timeline-panel">
-                <div class="timeline-heading">
-                  <div class="timeline-date">
-                    <p>25 Aug</p>
-                  </div>
-                  <!-- /.timeline-date -->
-                  <div class="timeline-position">
-                    <p>Seo Optimization</p>
-                  </div>
-                  <!-- /.timeline-position -->
-                </div>
-                <!-- /.timeline-heading -->
-                <div class="timeline-body">
-                  <div class="timeline-body-thumb">
-                    <img
-                      src="assets/img/timeline-img.jpg"
-                      class="img-res"
-                      alt=""
-                    />
-                  </div>
-                  <!-- /.timeline-body-thumb -->
-                  <p>SEO optimizing a couple of websites</p>
-                </div>
-                <!-- /.timeline-body -->
-              </div>
-              <!-- /.timeline-panel -->
-            </li>
-
-            <!-- Timeline Badge  -->
-            <li class="timeline-end">
-              <div class="rectangle"><span>More</span></div>
-            </li>
-            <!-- /.timeline-end -->
-          </ul>
-          <!-- /.timeline -->
-        </div>
-      </section>
-      <!-- /.section-history -->
-      <!-- End History section -->
-
-      <!-- Portfolio/Works section -->
-      <section class="site-section section-works" id="works">
-        <div class="container">
-          <h2>RECENT WORKS</h2>
-          <p class="section-subtitle">
-            <span>My CLIENTS LOVE MY WORK! READ WHAT THEY HAVE TO SAY</span>
-          </p>
-
-          <div class="portfolio">
-            <ul class="portfolio-sorting list-inline">
-              <li><a href="#" class="active" data-group="all">all</a></li>
-              <li>
-                <a href="#" class="" data-group="webdesign">Web Design</a>
-              </li>
-              <li>
-                <a href="#" class="" data-group="webdev">Web Development</a>
-              </li>
-              <li>
-                <a href="#" class="" data-group="mobileapps">Mobile apps</a>
-              </li>
-            </ul>
-            <!-- /.portfolio-sorting  -->
-
-            <div id="grid">
-              <!-- Portfolio item -->
-              <div
-                class="col-md-3 col-sm-4 col-xs-6"
-                data-groups='["webdesign"]'
-              >
-                <div class="portfolio-item">
-                  <div class="portfolio-item-thumb">
-                    <img
-                      src="assets/img/portfolio-1.jpg"
-                      alt=""
-                      class="img-res"
-                    />
-                    <a
-                      href="#"
-                      class="rectangle"
-                      data-toggle="modal"
-                      data-target="#portfolioItem1"
-                    >
-                      <i class="fa fa-plus"></i>
-                    </a>
-                  </div>
-                  <!-- /.portfolio-item-thumb  -->
-                  <div class="portfolio-info">
-                    <h3>PSD Template</h3>
-                    <p>Web Design</p>
-                  </div>
-                  <!-- /.portfolio-info  -->
-                </div>
-              </div>
-              <!-- /.col-md-3  -->
-              <!-- Portfolio item -->
-              <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdev"]'>
-                <div class="portfolio-item">
-                  <div class="portfolio-item-thumb">
-                    <img
-                      src="assets/img/portfolio-2.jpg"
-                      alt=""
-                      class="img-res"
-                    />
-                    <a
-                      href="#"
-                      class="rectangle"
-                      data-toggle="modal"
-                      data-target="#portfolioItem2"
-                    >
-                      <i class="fa fa-plus"></i>
-                    </a>
-                  </div>
-                  <!-- /.portfolio-item-thumb  -->
-                  <div class="portfolio-info">
-                    <h3>Website</h3>
-                    <p>Web Development</p>
-                  </div>
-                  <!-- /.portfolio-info  -->
-                </div>
-              </div>
-              <!-- /.col-md-3  -->
-              <!-- Portfolio item -->
-              <div
-                class="col-md-3 col-sm-4 col-xs-6"
-                data-groups='["mobileapps"]'
-              >
-                <div class="portfolio-item">
-                  <div class="portfolio-item-thumb">
-                    <img
-                      src="assets/img/portfolio-4.jpg"
-                      alt=""
-                      class="img-res"
-                    />
-                    <a
-                      href="#"
-                      class="rectangle"
-                      data-toggle="modal"
-                      data-target="#portfolioItem3"
-                    >
-                      <i class="fa fa-plus"></i>
-                    </a>
-                  </div>
-                  <!-- /.portfolio-item-thumb  -->
-                  <div class="portfolio-info">
-                    <h3>IOS App</h3>
-                    <p>Mobile App</p>
-                  </div>
-                  <!-- /.portfolio-info  -->
-                </div>
-              </div>
-              <!-- /.col-md-3  -->
-              <!-- Portfolio item -->
-              <div
-                class="col-md-3 col-sm-4 col-xs-6"
-                data-groups='["webdesign"]'
-              >
-                <div class="portfolio-item">
-                  <div class="portfolio-item-thumb">
-                    <img
-                      src="assets/img/portfolio-3.jpg"
-                      alt=""
-                      class="img-res"
-                    />
-                    <a
-                      href="#"
-                      class="rectangle"
-                      data-toggle="modal"
-                      data-target="#portfolioItem4"
-                    >
-                      <i class="fa fa-plus"></i>
-                    </a>
-                  </div>
-                  <!-- /.portfolio-item-thumb  -->
-                  <div class="portfolio-info">
-                    <h3>PSD Template</h3>
-                    <p>Web Design</p>
-                  </div>
-                  <!-- /.portfolio-info  -->
-                </div>
-              </div>
-              <!-- /.col-md-3  -->
-              <!-- Portfolio item -->
-              <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdev"]'>
-                <div class="portfolio-item">
-                  <div class="portfolio-item-thumb">
-                    <img
-                      src="assets/img/portfolio-5.jpg"
-                      alt=""
-                      class="img-res"
-                    />
-                    <a
-                      href="#"
-                      class="rectangle"
-                      data-toggle="modal"
-                      data-target="#portfolioItem5"
-                    >
-                      <i class="fa fa-plus"></i>
-                    </a>
-                  </div>
-                  <!-- /.portfolio-item-thumb  -->
-                  <div class="portfolio-info">
-                    <h3>Wordpress Website</h3>
-                    <p>Web Development</p>
-                  </div>
-                  <!-- /.portfolio-info  -->
-                </div>
-              </div>
-              <!-- /.col-md-3  -->
-              <!-- Portfolio item -->
-              <div
-                class="col-md-3 col-sm-4 col-xs-6"
-                data-groups='["mobileapps"]'
-              >
-                <div class="portfolio-item">
-                  <div class="portfolio-item-thumb">
-                    <img
-                      src="assets/img/portfolio-6.jpg"
-                      alt=""
-                      class="img-res"
-                    />
-                    <a
-                      href="#"
-                      class="rectangle"
-                      data-toggle="modal"
-                      data-target="#portfolioItem6"
-                    >
-                      <i class="fa fa-plus"></i>
-                    </a>
-                  </div>
-                  <!-- /.portfolio-item-thumb  -->
-                  <div class="portfolio-info">
-                    <h3>Android App</h3>
-                    <p>Mobile App</p>
-                  </div>
-                  <!-- /.portfolio-info  -->
-                </div>
-              </div>
-              <!-- /.col-md-3  -->
-              <!-- Portfolio item -->
-              <div class="col-md-3 col-sm-4 col-xs-6" data-groups='["webdev"]'>
-                <div class="portfolio-item">
-                  <div class="portfolio-item-thumb">
-                    <img
-                      src="assets/img/portfolio-7.jpg"
-                      alt=""
-                      class="img-res"
-                    />
-                    <a
-                      href="#"
-                      class="rectangle"
-                      data-toggle="modal"
-                      data-target="#portfolioItem7"
-                    >
-                      <i class="fa fa-plus"></i>
-                    </a>
-                  </div>
-                  <!-- /.portfolio-item-thumb  -->
-                  <div class="portfolio-info">
-                    <h3>Woocommerce Website</h3>
-                    <p>Web Development</p>
-                  </div>
-                  <!-- /.portfolio-info  -->
-                </div>
-              </div>
-              <!-- /.col-md-3  -->
-              <!-- Portfolio item -->
-              <div
-                class="col-md-3 col-sm-4 col-xs-6"
-                data-groups='["webdesign"]'
-              >
-                <div class="portfolio-item">
-                  <div class="portfolio-item-thumb">
-                    <img
-                      src="assets/img/portfolio-8.jpg"
-                      alt=""
-                      class="img-res"
-                    />
-                    <a
-                      href="#"
-                      class="rectangle"
-                      data-toggle="modal"
-                      data-target="#portfolioItem8"
-                    >
-                      <i class="fa fa-plus"></i>
-                    </a>
-                  </div>
-                  <!-- /.portfolio-item-thumb  -->
-                  <div class="portfolio-info">
-                    <h3>PSD Template</h3>
-                    <p>Web Design</p>
-                  </div>
-                  <!-- /.portfolio-info  -->
-                </div>
-              </div>
-              <!-- /.col-md-3  -->
-            </div>
-            <!-- /#grid -->
-          </div>
-        </div>
-      </section>
-      <!-- /.section-works -->
-      <!-- End Works section -->
-
-      <!-- Me section -->
-      <section
-        class="section-background section-me background-overlay text-center"
-      >
-        <div class="container page-scroll">
-          <h2>Are You Impressed By My Work?</h2>
-          <p>
-            Durabitur commodo ras non urna mauris mollis auctor proin laoreet
-          </p>
-          <a href="#contact" class="btn">GET IN TOUCH</a>
-        </div>
-      </section>
-      <!-- /.section-me -->
-      <!-- End Me section -->
-
-      <!-- Clients section -->
-      <section class="section-clients">
-        <div class="container">
-          <div class="text-center section-diff-title">
-            <h2>Clients I’ve Worked So Far</h2>
-            
-          </div>
-
-          <div class="clients-carousel">
-            <!-- Client -->
-            <a href="https://www.fiverr.com/best1411" class="client">
-              <img
-                src="assets/img/client1.webp"
-                class="img-responsive"
-                alt=""
-              /> </a
-            ><!-- /.client -->
-            <!-- Client -->
-            <a href="https://www.fiverr.com/best1411" class="client">
-              <img
-                src="assets/img/client2.webp"
-                class="img-responsive"
-                alt=""
-              /> </a
-            ><!-- /.client -->
-            <!-- Client -->
-            <a href="https://www.fiverr.com/best1411" class="client">
-              <img
-                src="assets/img/client3.webp"
-                class="img-responsive"
-                alt=""
-              /> </a
-            ><!-- /.client -->
-            <!-- Client -->
-            <a href="https://www.fiverr.com/best1411" class="client">
-              <img
-                src="assets/img/client4.webp"
-                class="img-responsive"
-                alt=""
-              /> </a
-            ><!-- /.client -->
-            <!-- Client -->
-            <a href="https://www.fiverr.com/best1411" class="client">
-              <img
-                src="assets/img/client5.jpg"
-                class="img-responsive"
-                alt=""
-              /> </a
-            ><!-- /.client -->
-            <!-- Client -->
-            <a href="#" class="client">
-              <img
-                src="assets/img/client-3.png"
-                class="img-responsive"
-                alt=""
-              /> </a
-            ><!-- /.client -->
-          </div>
-          <!-- /.clients-carousel -->
-        </div>
-      </section>
-      <!-- /.section-clients -->
-      <!-- End Clients section -->
-
-      <!-- Twitter section -->
-      <section
-        class="section-background section-twitter background-overlay text-center"
-      >
-        <div class="container">
-          <div class="rectangle">
-            <i class="fa fa-linkedin"></i>
-          </div>
-          <p>Latest from Linkedin</p>
-          <p>
-            So here’s how you can integrate sign up and sign in for your web and
-            iOS apps, with AWS Cognito.
-          </p>
-          <a href="#" class="btn btn-inverted">Connect with me</a>
-        </div>
-      </section>
-      <!-- /.section-twitter-->
-      <!-- End Twitter section -->
-
-      <!-- Contacts section -->
-      <section class="site-section section-contact" id="contact">
-        <div class="container">
-          <h2>CONTACT Rifat</h2>
-          <p class="section-subtitle"><span>Here i am</span></p>
-          <div class="row">
-            
-            <form>
-              <div class="col-md-4">
-                <input
-                  class="form-control"
-                  type="text"
-                  placeholder="Name"
-                  required
-                />
-              </div>
-              <div class="col-md-4">
-                <input
-                  class="form-control"
-                  type="email"
-                  placeholder="Email"
-                  required
-                />
-              </div>
-              <div class="col-md-4">
-                <input
-                  class="form-control"
-                  type="text"
-                  placeholder="Subject"
-                  required
-                />
-              </div>
-              <div class="col-sm-12">
-                <textarea
-                  class="form-control"
-                  placeholder="Your Message"
-                  required
-                ></textarea>
-              </div>
-
-              <div class="col-sm-12">
-                <button class="btn btn-inverted">Send Message</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-      <!-- /.section-contact-->
-      <!-- End Contacts section -->
-
-      <!-- Social Networks section -->
-      <section class="section-networks blue-bg">
-        <div class="container">
-          <a href="https://www.linkedin.com/in/muhammadsazzad16/" class="rectangle" target="_blank">
-            <i class="fa fa-linkedin"></i>
-          </a>
-          <a href="https://wa.me/+8801872524232" target="_blank" class="rectangle">
-            <i class="fa fa-whatsapp"></i>
-          </a>
-          <a
-            href="https://www.facebook.com/sazzadmannanrifat"
-            target="_blank"
-            class="rectangle"
-          >
-            <i class="fa fa-facebook"></i>
-          </a>
-          
-          <!-- <a href="#" target="_blank" class="rectangle">
-            <i class="fa fa-twitter"></i>
-          </a> -->
-          <a href="#" target="_blank" class="rectangle">
-            <i class="fa fa-youtube-play"></i>
-          </a>
-          <a href="mailto:sazzadmannan16@gmail.com" target="_blank" class="rectangle">
-            <i class="fa fa-envelope"></i>
-          </a>
-          <a href="#" class="rectangle">
-            <i class="fa fa-brands fa-upwork"></i>
-          </a>
-        </div>
-      </section>
-      <!-- /.section-networks-->
-      <!-- End Social Networks section -->
-    </main>
-    <!-- /#main -->
-    <!-- End Main content -->
-
-    <!-- Footer -->
-    <footer id="colophon" class="site-footer">
-      <div class="container-fluid">
-        <ul class="list-unstyled list-inline">
-          <li class="page-scroll"><a href="#top">Home</a></li>
-          <li class="page-scroll"><a href="#intro">Intro</a></li>
-          <li class="page-scroll"><a href="#about">About</a></li>
-          <li class="page-scroll"><a href="#services">Services</a></li>
-          <!-- <li class="page-scroll"><a href="#team">Team</a></li> -->
-          <li class="page-scroll"><a href="#history">History</a></li>
-          <li class="page-scroll"><a href="#works">Works</a></li>
-          <li class="page-scroll"><a href="#contact">Contact</a></li>
-        </ul>
-
-        <div class="page-scroll">
-          <a href="#top" class="rectangle">
-            <i class="fa fa-angle-double-up"></i>
-          </a>
+    <div class="showcase" aria-hidden="true">
+      <div class="float-chip chip-apps"><b>Web + Android</b><span>One developer, full product</span></div>
+      <div class="browser-card">
+        <div class="browser-bar"><i></i><i></i><i></i><em>business-system</em></div>
+        <div class="browser-body">
+          <h3>Business Web Systems</h3>
+          <p>Vehicle, sample &amp; document management — dashboards, reports, roles and print-ready pages.</p>
+          <div class="mini-rows"><span></span><span></span><span></span></div>
         </div>
       </div>
-
-      <div class="container text-center">
-        <p class="copyright">
-          &copy;
-          <a href="http://pixelperfect.mk/" target="_blank">Rifat Softwares</a> -
-          2025
-        </p>
-      </div>
-    </footer>
-    <!-- /#footer -->
-    <!-- End Footer -->
-
-    <!-- Modals -->
-    <div id="portfolioItem1" class="modal fade fade-scale" role="dialog">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <a class="rectangle" data-dismiss="modal"
-              ><i class="fa fa-times"></i
-            ></a>
-            <img class="img-res" src="assets/img/portfolio-1.jpg" alt="" />
-          </div>
-          <div class="modal-body">
-            <h4 class="modal-title">Project title</h4>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-              commodo finibus tristique. Maecenas dignissim condimentum sem eu
-              tincidunt. Curabitur in dui quis magna vestibulum pulvinar a ut
-              urna. Nam pellentesque mattis urna. Aenean eget lectus sit amet
-              turpis facilisis consectetur quis vel ante. Integer in massa ut
-              nibh ultricies sagittis imperdiet in ante. Nam sed turpis vel ante
-              placerat feugiat ac tempus magna. Nam aliquet ullamcorper dolor
-              non hendrerit.
-            </p>
-          </div>
-          <div class="modal-footer">
-            <a href="#" class="btn">Visit Page</a>
-          </div>
+      <div class="phone-card">
+        <div class="phone-screen">
+          <div class="app-ic">PE</div>
+          <h3>Pocket Expense Tracker</h3>
+          <p>Budgets · Reports · CSV export</p>
+          <span class="play-badge">▶ Live on Google Play</span>
         </div>
-        <!-- /.modal-content -->
       </div>
-      <!-- /.modal-dialog -->
+      <div class="float-chip chip-reviews"><b>“Great work as always.”</b><span>— Fiverr client, Austria</span></div>
     </div>
-    <!-- /.modal -->
+  </div>
+</div>
 
-    <div id="portfolioItem2" class="modal fade fade-scale" role="dialog">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <a class="rectangle" data-dismiss="modal"
-              ><i class="fa fa-times"></i
-            ></a>
-            <img class="img-res" src="assets/img/portfolio-2.jpg" alt="" />
-          </div>
-          <div class="modal-body">
-            <h4 class="modal-title">Project title</h4>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-              commodo finibus tristique. Maecenas dignissim condimentum sem eu
-              tincidunt. Curabitur in dui quis magna vestibulum pulvinar a ut
-              urna. Nam pellentesque mattis urna. Aenean eget lectus sit amet
-              turpis facilisis consectetur quis vel ante. Integer in massa ut
-              nibh ultricies sagittis imperdiet in ante. Nam sed turpis vel ante
-              placerat feugiat ac tempus magna. Nam aliquet ullamcorper dolor
-              non hendrerit.
-            </p>
-          </div>
-          <div class="modal-footer">
-            <a href="#" class="btn">Visit Page</a>
-          </div>
-        </div>
-        <!-- /.modal-content -->
-      </div>
-      <!-- /.modal-dialog -->
+<!-- VALUES -->
+<section id="intro" style="padding-top:72px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Why clients hire me</span>
+      <h2>Deadlines met. <span class="grad-text">Work delivered properly.</span></h2>
     </div>
-    <!-- /.modal -->
-
-    <div id="portfolioItem3" class="modal fade fade-scale" role="dialog">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <a class="rectangle" data-dismiss="modal"
-              ><i class="fa fa-times"></i
-            ></a>
-            <img class="img-res" src="assets/img/portfolio-4.jpg" alt="" />
-          </div>
-          <div class="modal-body">
-            <h4 class="modal-title">Project title</h4>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-              commodo finibus tristique. Maecenas dignissim condimentum sem eu
-              tincidunt. Curabitur in dui quis magna vestibulum pulvinar a ut
-              urna. Nam pellentesque mattis urna. Aenean eget lectus sit amet
-              turpis facilisis consectetur quis vel ante. Integer in massa ut
-              nibh ultricies sagittis imperdiet in ante. Nam sed turpis vel ante
-              placerat feugiat ac tempus magna. Nam aliquet ullamcorper dolor
-              non hendrerit.
-            </p>
-          </div>
-          <div class="modal-footer">
-            <a href="#" class="btn">Visit Page</a>
-          </div>
-        </div>
-        <!-- /.modal-content -->
-      </div>
-      <!-- /.modal-dialog -->
+    <div class="values">
+      <div class="value reveal"><div class="ic">📅</div><h3>I Meet Deadlines</h3><p>Your deadline matters most. I plan the work so your project is finished — and tested — before it.</p></div>
+      <div class="value reveal"><div class="ic">💬</div><h3>Communication Is Key</h3><p>Fast, clear replies. You always know what is done, what is next, and when you will see it.</p></div>
+      <div class="value reveal"><div class="ic">✅</div><h3>Quality Control</h3><p>Everything is tested before delivery: functionality, browsers, devices and your exact requirements.</p></div>
+      <div class="value reveal"><div class="ic">🎯</div><h3>Pixel Perfect</h3><p>Clean layouts and careful details, so your product looks professional on every screen size.</p></div>
     </div>
-    <!-- /.modal -->
+  </div>
+</section>
 
-    <div id="portfolioItem4" class="modal fade fade-scale" role="dialog">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <a class="rectangle" data-dismiss="modal"
-              ><i class="fa fa-times"></i
-            ></a>
-            <img class="img-res" src="assets/img/portfolio-3.jpg" alt="" />
-          </div>
-          <div class="modal-body">
-            <h4 class="modal-title">Project title</h4>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-              commodo finibus tristique. Maecenas dignissim condimentum sem eu
-              tincidunt. Curabitur in dui quis magna vestibulum pulvinar a ut
-              urna. Nam pellentesque mattis urna. Aenean eget lectus sit amet
-              turpis facilisis consectetur quis vel ante. Integer in massa ut
-              nibh ultricies sagittis imperdiet in ante. Nam sed turpis vel ante
-              placerat feugiat ac tempus magna. Nam aliquet ullamcorper dolor
-              non hendrerit.
-            </p>
-          </div>
-          <div class="modal-footer">
-            <a href="#" class="btn">Visit Page</a>
-          </div>
-        </div>
-        <!-- /.modal-content -->
-      </div>
-      <!-- /.modal-dialog -->
+<!-- ABOUT -->
+<section id="about" style="padding-top:20px">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow">About me</span>
+      <h2 style="font-size:clamp(2rem,4.4vw,3rem);margin:14px 0 18px">One developer for your <span class="grad-text">website and your app</span></h2>
+      <p>I specialize in <strong>website design &amp; development</strong> and <strong>Android app development</strong>. On the web I build modern, responsive sites and complete business systems with HTML, CSS, JavaScript, Bootstrap, PHP, Laravel, CodeIgniter, MySQL, React, Next.js, Node.js and MongoDB — plus custom WordPress themes and plugins.</p>
+      <p>On Android I build production apps with <strong>Kotlin and Jetpack Compose</strong> — productivity tools, utility apps and games with clean UI, offline storage, AdMob ads and Google Play Billing, published and maintained on the Play Store.</p>
+      <p>I also handle the parts around the product: <strong>APIs, domain &amp; hosting setup, and ongoing support</strong> — so you deal with one person from first idea to launch.</p>
+      <a class="btn btn-primary btn-sm" href="#works">See what I've built</a>
     </div>
-    <!-- /.modal -->
-
-    <div id="portfolioItem5" class="modal fade fade-scale" role="dialog">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <a class="rectangle" data-dismiss="modal"
-              ><i class="fa fa-times"></i
-            ></a>
-            <img class="img-res" src="assets/img/portfolio-5.jpg" alt="" />
-          </div>
-          <div class="modal-body">
-            <h4 class="modal-title">Project title</h4>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-              commodo finibus tristique. Maecenas dignissim condimentum sem eu
-              tincidunt. Curabitur in dui quis magna vestibulum pulvinar a ut
-              urna. Nam pellentesque mattis urna. Aenean eget lectus sit amet
-              turpis facilisis consectetur quis vel ante. Integer in massa ut
-              nibh ultricies sagittis imperdiet in ante. Nam sed turpis vel ante
-              placerat feugiat ac tempus magna. Nam aliquet ullamcorper dolor
-              non hendrerit.
-            </p>
-          </div>
-          <div class="modal-footer">
-            <a href="#" class="btn">Visit Page</a>
-          </div>
-        </div>
-        <!-- /.modal-content -->
-      </div>
-      <!-- /.modal-dialog -->
+    <div class="reveal">
+      <div class="skill-group"><h3>Frontend</h3><div class="chips">
+        <span class="chip">HTML &amp; CSS</span><span class="chip">JavaScript</span><span class="chip">Bootstrap</span><span class="chip">jQuery</span><span class="chip">React.js</span><span class="chip">Next.js</span>
+      </div></div>
+      <div class="skill-group"><h3>Backend &amp; Database</h3><div class="chips">
+        <span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">CodeIgniter</span><span class="chip">MySQL</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">MongoDB</span><span class="chip">REST APIs</span>
+      </div></div>
+      <div class="skill-group"><h3>Android</h3><div class="chips">
+        <span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Room Database</span><span class="chip">MVVM</span><span class="chip">AdMob</span><span class="chip">Play Billing</span><span class="chip">Play Console</span>
+      </div></div>
+      <div class="skill-group"><h3>Platforms &amp; Tools</h3><div class="chips">
+        <span class="chip">WordPress</span><span class="chip">WooCommerce</span><span class="chip">Git &amp; GitHub</span><span class="chip">Domain &amp; Hosting</span><span class="chip">Google Analytics</span>
+      </div></div>
     </div>
-    <!-- /.modal -->
+  </div>
+</section>
 
-    <div id="portfolioItem6" class="modal fade fade-scale" role="dialog">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <a class="rectangle" data-dismiss="modal"
-              ><i class="fa fa-times"></i
-            ></a>
-            <img class="img-res" src="assets/img/portfolio-6.jpg" alt="" />
-          </div>
-          <div class="modal-body">
-            <h4 class="modal-title">Project title</h4>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-              commodo finibus tristique. Maecenas dignissim condimentum sem eu
-              tincidunt. Curabitur in dui quis magna vestibulum pulvinar a ut
-              urna. Nam pellentesque mattis urna. Aenean eget lectus sit amet
-              turpis facilisis consectetur quis vel ante. Integer in massa ut
-              nibh ultricies sagittis imperdiet in ante. Nam sed turpis vel ante
-              placerat feugiat ac tempus magna. Nam aliquet ullamcorper dolor
-              non hendrerit.
-            </p>
-          </div>
-          <div class="modal-footer">
-            <a href="#" class="btn">Visit Page</a>
-          </div>
-        </div>
-        <!-- /.modal-content -->
-      </div>
-      <!-- /.modal-dialog -->
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Services I offer</span>
+      <h2>Everything your project needs, <span class="grad-text">under one roof</span></h2>
+      <p>Pick a service to start a conversation — the contact form will already know what you need.</p>
     </div>
-    <!-- /.modal -->
-
-    <div id="portfolioItem7" class="modal fade fade-scale" role="dialog">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <a class="rectangle" data-dismiss="modal"
-              ><i class="fa fa-times"></i
-            ></a>
-            <img class="img-res" src="assets/img/portfolio-7.jpg" alt="" />
-          </div>
-          <div class="modal-body">
-            <h4 class="modal-title">Project title</h4>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-              commodo finibus tristique. Maecenas dignissim condimentum sem eu
-              tincidunt. Curabitur in dui quis magna vestibulum pulvinar a ut
-              urna. Nam pellentesque mattis urna. Aenean eget lectus sit amet
-              turpis facilisis consectetur quis vel ante. Integer in massa ut
-              nibh ultricies sagittis imperdiet in ante. Nam sed turpis vel ante
-              placerat feugiat ac tempus magna. Nam aliquet ullamcorper dolor
-              non hendrerit.
-            </p>
-          </div>
-          <div class="modal-footer">
-            <a href="#" class="btn">Visit Page</a>
-          </div>
-        </div>
-        <!-- /.modal-content -->
-      </div>
-      <!-- /.modal-dialog -->
+    <div class="services">
+      <div class="service reveal"><div class="ic">🌐</div><h3>Website Design &amp; Development</h3>
+        <p>Modern, responsive, fast websites with clean layouts and smooth navigation.</p>
+        <ul><li>Business &amp; portfolio websites</li><li>Landing pages that convert</li><li>Mobile-friendly, SEO-ready</li></ul>
+        <a href="#contact" data-service="Website Design & Development">Start a website →</a></div>
+      <div class="service reveal"><div class="ic">📱</div><h3>Android App Development</h3>
+        <p>Production Android apps with Kotlin &amp; Jetpack Compose, ready for Google Play.</p>
+        <ul><li>Utility, productivity &amp; game apps</li><li>AdMob ads &amp; Premium billing</li><li>Play Store publishing support</li></ul>
+        <a href="#contact" data-service="Android App Development">Build my app →</a></div>
+      <div class="service reveal"><div class="ic">🏢</div><h3>Business Web Systems</h3>
+        <p>Custom management systems for real company workflows — not just pages.</p>
+        <ul><li>Dashboards, reports &amp; print</li><li>User roles &amp; permissions</li><li>Vehicle, sample &amp; document systems</li></ul>
+        <a href="#contact" data-service="Business Web System">Digitize my workflow →</a></div>
+      <div class="service reveal"><div class="ic">🛒</div><h3>WordPress &amp; WooCommerce</h3>
+        <p>Custom themes, plugins and online stores you can manage yourself.</p>
+        <ul><li>Custom theme &amp; plugin development</li><li>WooCommerce store setup</li><li>Speed, security &amp; analytics</li></ul>
+        <a href="#contact" data-service="WordPress / WooCommerce">Set up my store →</a></div>
+      <div class="service reveal"><div class="ic">🔌</div><h3>API Development &amp; Integration</h3>
+        <p>Secure, scalable APIs connecting your website, app and third-party services.</p>
+        <ul><li>REST API design &amp; documentation</li><li>Payment &amp; service integrations</li><li>Authentication &amp; data exchange</li></ul>
+        <a href="#contact" data-service="API Development">Connect my systems →</a></div>
+      <div class="service reveal"><div class="ic">🚀</div><h3>Domain, Hosting &amp; Support</h3>
+        <p>Launch without the headache — setup, transfer and ongoing care included.</p>
+        <ul><li>Domain &amp; hosting setup / transfer</li><li>Performance &amp; security setup</li><li>Updates and long-term support</li></ul>
+        <a href="#contact" data-service="Domain, Hosting & Support">Launch my site →</a></div>
     </div>
-    <!-- /.modal -->
-
-    <div id="portfolioItem8" class="modal fade fade-scale" role="dialog">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <a class="rectangle" data-dismiss="modal"
-              ><i class="fa fa-times"></i
-            ></a>
-            <img class="img-res" src="assets/img/portfolio-8.jpg" alt="" />
-          </div>
-          <div class="modal-body">
-            <h4 class="modal-title">Project title</h4>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-              commodo finibus tristique. Maecenas dignissim condimentum sem eu
-              tincidunt. Curabitur in dui quis magna vestibulum pulvinar a ut
-              urna. Nam pellentesque mattis urna. Aenean eget lectus sit amet
-              turpis facilisis consectetur quis vel ante. Integer in massa ut
-              nibh ultricies sagittis imperdiet in ante. Nam sed turpis vel ante
-              placerat feugiat ac tempus magna. Nam aliquet ullamcorper dolor
-              non hendrerit.
-            </p>
-          </div>
-          <div class="modal-footer">
-            <a href="#" class="btn">Visit Page</a>
-          </div>
-        </div>
-        <!-- /.modal-content -->
-      </div>
-      <!-- /.modal-dialog -->
+  </div>
+</section>
+<!-- WORKS -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Recent works</span>
+      <h2>My work, <span class="grad-text">front and center</span></h2>
+      <p>Real products: company web systems used every day, client websites, and Android apps live or launching on Google Play. Tap any project to see the details.</p>
     </div>
-    <!-- /.modal -->
+    <div class="works-tools reveal">
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All Work<span class="count">14</span></button>
+        <button class="filter-btn" data-filter="web">🌐 Websites &amp; Web Apps<span class="count">6</span></button>
+        <button class="filter-btn" data-filter="android">📱 Android Apps<span class="count">8</span></button>
+      </div>
+      <span class="works-note" id="worksNote">Showing all 14 projects</span>
+    </div>
+    <div class="works-grid" id="worksGrid">
 
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <!-- jQuery core js | Do not Delete -->
-    <script src="assets/js/jquery.min.js"></script>
+      <button class="work reveal" data-cat="web" data-id="vms">
+        <span class="cover g-cyan"><span class="status">Private System</span>
+          <span class="mock-web"><span class="bar"><i></i><i></i><i></i></span><span class="body"><span class="mono">VMS</span><span class="lines"><span></span><span></span></span></span></span></span>
+        <span class="work-body"><span class="work-cat">Web App · Business System</span><h3>Vehicle Management System</h3>
+        <p>Complete fleet system: vehicles, drivers, trips, fuel, maintenance, documents and company-wise access control.</p>
+        <span class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Reports</span><span class="tag">Roles &amp; Permissions</span></span>
+        <span class="work-link">View project details →</span></span>
+      </button>
 
-    <!-- Bootstrap core js | Do not Delete -->
-    <script src="assets/js/bootstrap.min.js"></script>
+      <button class="work reveal" data-cat="android" data-id="pocket">
+        <span class="cover g-emerald"><span class="status live">● Live on Google Play</span>
+          <span class="mock-phone"><span class="screen"><span class="mono">PE</span><small>Pocket Expense</small></span></span></span>
+        <span class="work-body"><span class="work-cat android">Android App · Finance</span><h3>Pocket Expense Tracker</h3>
+        <p>Track spending in seconds: budgets, recurring bills, reports &amp; charts, CSV export and Premium themes.</p>
+        <span class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Room</span><span class="tag">Play Billing</span></span>
+        <span class="work-link">View on Google Play →</span></span>
+      </button>
 
-    <!-- Bootstrap progressbar JS -->
-    <script src="assets/js/bootstrap-progressbar.min.js"></script>
+      <button class="work reveal" data-cat="web" data-id="sample">
+        <span class="cover g-violet"><span class="status">Private System</span>
+          <span class="mock-web"><span class="bar"><i></i><i></i><i></i></span><span class="body"><span class="mono">SAMPLE</span><span class="lines"><span></span><span></span></span></span></span></span>
+        <span class="work-body"><span class="work-cat">Web App · Garments ERP</span><h3>Sample Management System</h3>
+        <p>Garments sample tracking with team &amp; buyer access, fast card entry, search, dashboards and print-ready reports.</p>
+        <span class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Team Access</span><span class="tag">Print Reports</span></span>
+        <span class="work-link">View project details →</span></span>
+      </button>
 
-    <!-- Count To JS -->
-    <script src="assets/js/jquery.countTo.min.js"></script>
+      <button class="work reveal" data-cat="android" data-id="zikr">
+        <span class="cover g-green"><span class="status soon">Coming Soon</span>
+          <span class="mock-phone"><span class="screen"><span class="mono">DZ</span><small>Daily Zikr</small></span></span></span>
+        <span class="work-body"><span class="work-cat android">Android App · Lifestyle</span><h3>Daily Zikr</h3>
+        <p>Beautiful digital tasbih with daily targets, history &amp; reports, home-screen widget and Premium upgrade.</p>
+        <span class="tags"><span class="tag">Kotlin</span><span class="tag">Compose</span><span class="tag">Widget</span><span class="tag">AdMob</span></span>
+        <span class="work-link">View project details →</span></span>
+      </button>
 
-    <!-- Easing JS -->
-    <script src="assets/js/jquery.easing.min.js"></script>
+      <button class="work reveal" data-cat="web" data-id="excel">
+        <span class="cover g-amber"><span class="status">Automation Tool</span>
+          <span class="mock-web"><span class="bar"><i></i><i></i><i></i></span><span class="body"><span class="mono">EXCEL→WEB</span><span class="lines"><span></span><span></span></span></span></span></span>
+        <span class="work-body"><span class="work-cat">Web App · Automation</span><h3>Excel Entry Studio</h3>
+        <p>Turns Excel sheets into website entries automatically — saved templates, exact row matching, human-checked submit.</p>
+        <span class="tags"><span class="tag">Python</span><span class="tag">Web App</span><span class="tag">Automation</span></span>
+        <span class="work-link">View project details →</span></span>
+      </button>
 
-    <!-- Shuffle JS -->
-    <script src="assets/js/jquery.shuffle.min.js"></script>
+      <button class="work reveal" data-cat="android" data-id="vocab">
+        <span class="cover g-teal"><span class="status soon">Coming Soon</span>
+          <span class="mock-phone"><span class="screen"><span class="mono">VM</span><small>Vocabulary</small></span></span></span>
+        <span class="work-body"><span class="work-cat android">Android App · Education</span><h3>Vocabulary Master</h3>
+        <p>3,000-word dictionary with pronunciation, flashcards, quizzes, spelling tests, streaks and Word of the Day.</p>
+        <span class="tags"><span class="tag">Kotlin</span><span class="tag">Compose</span><span class="tag">TextToSpeech</span><span class="tag">Room</span></span>
+        <span class="work-link">View project details →</span></span>
+      </button>
 
-    <!-- Slick Carousel JS -->
-    <script src="assets/js/slick.min.js"></script>
+      <button class="work reveal" data-cat="web" data-id="docu">
+        <span class="cover g-indigo"><span class="status">Business System</span>
+          <span class="mock-web"><span class="bar"><i></i><i></i><i></i></span><span class="body"><span class="mono">DOCU</span><span class="lines"><span></span><span></span></span></span></span></span>
+        <span class="work-body"><span class="work-cat">Web App · Documents</span><h3>DocuTracker</h3>
+        <p>Document management system that keeps company documents organized, searchable and under control.</p>
+        <span class="tags"><span class="tag">Web App</span><span class="tag">Document Management</span><span class="tag">Search</span></span>
+        <span class="work-link">View project details →</span></span>
+      </button>
 
-    <!-- Touchswipe JS -->
-    <script src="assets/js/touchswipe.min.js"></script>
+      <button class="work reveal" data-cat="android" data-id="challenge">
+        <span class="cover g-cyan"><span class="status soon">Coming Soon</span>
+          <span class="mock-phone"><span class="screen"><span class="mono">365</span><small>Challenge</small></span></span></span>
+        <span class="work-body"><span class="work-cat android">Android App · Habits</span><h3>365 Days Challenge</h3>
+        <p>Build better habits with daily check-ins, 365-day streaks, XP &amp; levels, badges and daily challenges.</p>
+        <span class="tags"><span class="tag">Kotlin</span><span class="tag">Compose</span><span class="tag">Gamification</span></span>
+        <span class="work-link">View project details →</span></span>
+      </button>
 
-    <!-- Custom JS -->
-    <script src="assets/js/script.js"></script>
-  </body>
+      <button class="work reveal" data-cat="web" data-id="wordpress">
+        <span class="cover g-blue"><span class="status">Client Work</span>
+          <span class="mock-web"><span class="bar"><i></i><i></i><i></i></span><span class="body"><span class="mono">WP</span><span class="lines"><span></span><span></span></span></span></span></span>
+        <span class="work-body"><span class="work-cat">Website · WordPress</span><h3>WordPress &amp; WooCommerce Sites</h3>
+        <p>Custom themes, plugins and online stores — responsive, fast, with analytics and payment setup.</p>
+        <span class="tags"><span class="tag">WordPress</span><span class="tag">WooCommerce</span><span class="tag">PHP</span><span class="tag">SEO</span></span>
+        <span class="work-link">View project details →</span></span>
+      </button>
+
+      <button class="work reveal" data-cat="android" data-id="love">
+        <span class="cover g-rose"><span class="status live">● Live on Google Play</span>
+          <span class="mock-phone"><span class="screen"><span class="mono">♥</span><small>Love Calc</small></span></span></span>
+        <span class="work-body"><span class="work-cat android">Android App · Entertainment</span><h3>Love Calculator</h3>
+        <p>Fun compatibility scores with shareable result cards, friend challenges, history and daily reminders.</p>
+        <span class="tags"><span class="tag">Kotlin</span><span class="tag">Compose</span><span class="tag">Share Cards</span></span>
+        <span class="work-link">View on Google Play →</span></span>
+      </button>
+
+      <button class="work reveal" data-cat="web" data-id="business-sites">
+        <span class="cover g-slate"><span class="status">Client Work</span>
+          <span class="mock-web"><span class="bar"><i></i><i></i><i></i></span><span class="body"><span class="mono">WEB</span><span class="lines"><span></span><span></span></span></span></span></span>
+        <span class="work-body"><span class="work-cat">Website · Design &amp; Build</span><h3>Business Websites &amp; Landing Pages</h3>
+        <p>Responsive company websites, ClickFunnels pages and pixel-perfect builds from client designs.</p>
+        <span class="tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">ClickFunnels</span></span>
+        <span class="work-link">View project details →</span></span>
+      </button>
+
+      <button class="work reveal" data-cat="android" data-id="emoji">
+        <span class="cover g-purple"><span class="status soon">In Development</span>
+          <span class="mock-phone"><span class="screen"><span class="mono">EQ</span><small>Emoji Quest</small></span></span></span>
+        <span class="work-body"><span class="work-cat android">Android Game · Puzzle</span><h3>Emoji Quest</h3>
+        <p>Decode the emojis, solve the mystery — 550 offline puzzles, hints &amp; coins, daily puzzles and achievements.</p>
+        <span class="tags"><span class="tag">Kotlin</span><span class="tag">Compose</span><span class="tag">550 Puzzles</span></span>
+        <span class="work-link">View project details →</span></span>
+      </button>
+
+      <button class="work reveal" data-cat="android" data-id="persona">
+        <span class="cover g-orange"><span class="status soon">In Development</span>
+          <span class="mock-phone"><span class="screen"><span class="mono">P</span><small>Persona Quiz</small></span></span></span>
+        <span class="work-body"><span class="work-cat android">Android App · Quiz</span><h3>Persona — Personality Test</h3>
+        <p>120 personality &amp; intelligence quizzes with shareable result cards, history, favorites and a daily quiz.</p>
+        <span class="tags"><span class="tag">Kotlin</span><span class="tag">Compose</span><span class="tag">120 Quizzes</span></span>
+        <span class="work-link">View project details →</span></span>
+      </button>
+
+      <button class="work reveal" data-cat="android" data-id="fabrica">
+        <span class="cover g-slate"><span class="status">Private System</span>
+          <span class="mock-phone"><span class="screen"><span class="mono">TV</span><small>Line Display</small></span></span></span>
+        <span class="work-body"><span class="work-cat android">Android TV · Factory Display</span><h3>FPG Smart Tracker — TV Kiosk</h3>
+        <p>Factory line-display TV app: live production boards, auto-start kiosk mode and wake-from-standby handling.</p>
+        <span class="tags"><span class="tag">Android TV</span><span class="tag">Kiosk Mode</span><span class="tag">Live Data</span></span>
+        <span class="work-link">View project details →</span></span>
+      </button>
+
+    </div>
+  </div>
+</section>
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="reviews-top">
+      <div class="sec-head reveal" style="margin-bottom:34px">
+        <span class="eyebrow">Client reviews</span>
+        <h2>My clients love my work — <span style="color:#0369a1">read what they say</span></h2>
+        <p>Real reviews from real Fiverr clients around the world. Tap a client's name to see their Fiverr profile.</p>
+      </div>
+    </div>
+    <div class="review-summary reveal">
+      <div class="rsum"><b>9</b><span>Client reviews shown</span></div>
+      <div class="rsum"><b>6</b><span>Countries served</span></div>
+      <div class="rsum"><b>Repeat</b><span>Clients who order again</span></div>
+    </div>
+    <div class="reviews-viewport reveal">
+      <div class="reviews-track" id="reviewsTrack">
+        <article class="review"><blockquote>He is perfect! He did exactly what I asked and as the example I send. Furthermore, he worked for the first time with click funnels and was able to manage perfectly. Everything works as expected. I'm going to order for another task right away! Legend.</blockquote>
+          <div class="review-person"><img src="assets/img/client1.webp" alt="marjet123" loading="lazy"><div><b><a href="https://www.fiverr.com/marjet123" target="_blank" rel="noopener">marjet123</a></b><span>Indonesia</span></div><span class="fiverr-badge">Fiverr Client</span></div></article>
+        <article class="review"><blockquote>He is a great developer and solved all I wanted. If you want great work I really recommend him. Thank you very much.</blockquote>
+          <div class="review-person"><img src="assets/img/client2.webp" alt="best1411" loading="lazy"><div><b><a href="https://www.fiverr.com/best1411" target="_blank" rel="noopener">best1411</a></b><span>Austria</span></div><span class="fiverr-badge">Fiverr Client</span></div></article>
+        <article class="review"><blockquote>Rifat is very good at his work and delivered everything and more. Would recommend him if you need any PHP, MySQL work done.</blockquote>
+          <div class="review-person"><img src="assets/img/client4.webp" alt="pureesmond" loading="lazy"><div><b><a href="https://www.fiverr.com/pureesmond" target="_blank" rel="noopener">pureesmond</a></b><span>Singapore</span></div><span class="fiverr-badge">Fiverr Client</span></div></article>
+        <article class="review"><blockquote>Epic work as always! Very fast response and helped with custom issues.</blockquote>
+          <div class="review-person"><img src="assets/img/client1.webp" alt="marjet123" loading="lazy"><div><b><a href="https://www.fiverr.com/marjet123" target="_blank" rel="noopener">marjet123</a></b><span>Indonesia · Repeat client</span></div><span class="fiverr-badge">Fiverr Client</span></div></article>
+        <article class="review"><blockquote>Great communication and works swiftly.</blockquote>
+          <div class="review-person"><img src="assets/img/client3.webp" alt="mrjasonmbrown" loading="lazy"><div><b><a href="https://www.fiverr.com/mrjasonmbrown" target="_blank" rel="noopener">mrjasonmbrown</a></b><span>USA</span></div><span class="fiverr-badge">Fiverr Client</span></div></article>
+        <article class="review"><blockquote>Very quick and competent coder.</blockquote>
+          <div class="review-person"><img src="assets/img/clie.webp" alt="zeta2reticullan" loading="lazy"><div><b><a href="https://www.fiverr.com/zeta2reticullan" target="_blank" rel="noopener">zeta2reticullan</a></b><span>United Kingdom</span></div><span class="fiverr-badge">Fiverr Client</span></div></article>
+        <article class="review"><blockquote>Great work making the website responsive and installing Google Analytics pixels.</blockquote>
+          <div class="review-person"><img src="assets/img/client1.webp" alt="marjet123" loading="lazy"><div><b><a href="https://www.fiverr.com/marjet123" target="_blank" rel="noopener">marjet123</a></b><span>Indonesia · Repeat client</span></div><span class="fiverr-badge">Fiverr Client</span></div></article>
+        <article class="review"><blockquote>Good job 👏 thanks for your help.</blockquote>
+          <div class="review-person"><img src="assets/img/client5.jpg" alt="jameskimani00" loading="lazy"><div><b><a href="https://www.fiverr.com/jameskimani00" target="_blank" rel="noopener">jameskimani00</a></b><span>USA</span></div><span class="fiverr-badge">Fiverr Client</span></div></article>
+        <article class="review"><blockquote>Great work as always.</blockquote>
+          <div class="review-person"><img src="assets/img/client2.webp" alt="best1411" loading="lazy"><div><b><a href="https://www.fiverr.com/best1411" target="_blank" rel="noopener">best1411</a></b><span>Austria · Repeat client</span></div><span class="fiverr-badge">Fiverr Client</span></div></article>
+      </div>
+    </div>
+    <div class="reviews-controls reveal">
+      <button class="rev-btn" id="revPrev" aria-label="Previous reviews">‹</button>
+      <button class="rev-btn" id="revNext" aria-label="Next reviews">›</button>
+      <span class="reviews-hint">Use the arrows or swipe to read all 9 reviews</span>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="history">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">My journey</span>
+      <h2>From first website to <span class="grad-text">Play Store publisher</span></h2>
+    </div>
+    <div class="journey">
+      <div class="step reveal"><div class="year">2016</div><h3>Web Design &amp; Development</h3><p>Started designing and developing WordPress websites for clients.</p></div>
+      <div class="step reveal"><div class="year">2017</div><h3>Mobile &amp; SEO</h3><p>Designed mobile app solutions and optimized websites for search engines.</p></div>
+      <div class="step reveal"><div class="year">Then</div><h3>Business Systems</h3><p>Built complete company systems — vehicle, sample and document management used daily at work.</p></div>
+      <div class="step reveal"><div class="year">Today</div><h3>Android Apps on Google Play</h3><p>Publishing Kotlin apps with ads and Premium billing — and taking on new client projects.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Have a project in mind? <span class="grad-text">Let's build it.</span></h2>
+      <p>Tell me what you need — a website, a business system, or an Android app. I reply fast.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-row"><div class="ic">💬</div><div><b>WhatsApp (fastest)</b><a class="val" href="https://wa.me/8801872524232?text=Hi%20Rifat%2C%20I%20saw%20your%20portfolio%20and%20I%20have%20a%20project%20to%20discuss." target="_blank" rel="noopener">+880 1872-524232 — tap to chat</a></div></div>
+        <div class="contact-row"><div class="ic">✉️</div><div><b>Email</b><a class="val" href="mailto:sazzadmannan16@gmail.com">sazzadmannan16@gmail.com</a></div></div>
+        <div class="contact-row"><div class="ic">💼</div><div><b>LinkedIn</b><a class="val" href="https://www.linkedin.com/in/muhammadsazzad16/" target="_blank" rel="noopener">linkedin.com/in/muhammadsazzad16</a></div></div>
+        <div class="contact-row"><div class="ic">📘</div><div><b>Facebook</b><a class="val" href="https://www.facebook.com/sazzadmannanrifat" target="_blank" rel="noopener">facebook.com/sazzadmannanrifat</a></div></div>
+        <div class="contact-row"><div class="ic">🕐</div><div><b>Availability</b><span>Open for freelance &amp; long-term projects</span></div></div>
+      </div>
+      <form class="contact-card reveal" id="contactForm" novalidate>
+        <div class="row2">
+          <div class="field"><label for="fName">Your name *</label><input id="fName" type="text" placeholder="e.g. John Smith" required></div>
+          <div class="field"><label for="fEmail">Your email *</label><input id="fEmail" type="email" placeholder="you@company.com" required></div>
+        </div>
+        <div class="field"><label for="fService">What do you need?</label>
+          <select id="fService">
+            <option>Website Design &amp; Development</option>
+            <option>Android App Development</option>
+            <option>Business Web System</option>
+            <option>WordPress / WooCommerce</option>
+            <option>API Development</option>
+            <option>Domain, Hosting &amp; Support</option>
+            <option>Something else</option>
+          </select></div>
+        <div class="field"><label for="fMsg">Project details *</label><textarea id="fMsg" rows="5" placeholder="Tell me about your project, timeline and budget…" required></textarea></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">✉️ Send by Email</button>
+          <button class="btn btn-ghost" type="button" id="waSend">💬 Send on WhatsApp</button>
+        </div>
+        <p class="form-note" id="formNote">Both buttons open your own email / WhatsApp with the message ready — you just press send there.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top">Rifat<span>.</span><small>Sazzad Mannan</small></a>
+        <p style="color:var(--muted);margin-top:14px;max-width:340px;font-size:.94rem">Web &amp; Android developer building websites, business systems and Play Store apps.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li>
+        <li><a href="#works">Works</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="socials">
+        <a href="https://wa.me/8801872524232" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+        <a href="mailto:sazzadmannan16@gmail.com" aria-label="Email">✉️</a>
+        <a href="https://www.linkedin.com/in/muhammadsazzad16/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        <a href="https://www.facebook.com/sazzadmannanrifat" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© <span id="year">2026</span> Rifat Softwares — Sazzad Mannan Rifat. All rights reserved.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<!-- PROJECT MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-cover" id="modalCover">
+      <span class="status" id="modalStatus"></span>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div id="modalMock"></div>
+    </div>
+    <div class="modal-body">
+      <span class="work-cat" id="modalCat"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <ul id="modalFeatures"></ul>
+      <div class="tags" id="modalTags"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var PROJECTS = {
+  vms:{title:"Vehicle Management System",cat:"Web App · Business System",cover:"g-cyan",mono:"VMS",phone:false,status:"Private System",
+    desc:"A complete fleet management system built for a corporate transport operation — replacing spreadsheets with one secure, role-based web system used every day.",
+    features:["Vehicles, drivers & owners with full profiles and documents","Trips, fuel, maintenance & service scheduling","Company-wise access control and user permissions","Dashboards, reports and print-ready pages"],
+    tags:["PHP","MySQL","Bootstrap","Reports","Role-Based Access"],link:null},
+  pocket:{title:"Pocket Expense Tracker",cat:"Android App · Finance",cover:"g-emerald",mono:"PE",phone:true,status:"● Live on Google Play",live:true,
+    desc:"A production Android finance app published on Google Play. Track income and expenses in seconds and see exactly where your money goes.",
+    features:["Dashboard, transactions & categories","Monthly budgets and recurring bills","Reports & charts with CSV export","Premium subscription via Google Play Billing"],
+    tags:["Kotlin","Jetpack Compose","Room","MVVM","AdMob","Play Billing"],
+    link:"https://play.google.com/store/apps/details?id=com.riftech.expensetracker",linkText:"▶ Open on Google Play"},
+  sample:{title:"Sample Management System",cat:"Web App · Garments ERP",cover:"g-violet",mono:"SAMPLE",phone:false,status:"Private System",
+    desc:"A garments-industry system for tracking buyer samples from card entry to delivery, with team-wise access so every department sees exactly its own work.",
+    features:["Fast sample card entry with smart autocomplete","Team, role & buyer based access control","Search, dashboards and status tracking","Print-ready reports and labels"],
+    tags:["PHP","MySQL","JavaScript","Team Access","Print Reports"],link:null},
+  zikr:{title:"Daily Zikr",cat:"Android App · Lifestyle",cover:"g-green",mono:"DZ",phone:true,status:"Coming Soon",
+    desc:"A calm, beautiful digital tasbih app for daily dhikr — with targets, history and a home-screen widget for one-tap counting.",
+    features:["Tasbih counter with daily targets","History, reports & streaks","Home-screen widget","Premium upgrade, ads for free users"],
+    tags:["Kotlin","Jetpack Compose","Room","Widget","AdMob"],link:null},
+  excel:{title:"Excel Entry Studio",cat:"Web App · Automation",cover:"g-amber",mono:"EXCEL→WEB",phone:false,status:"Automation Tool",
+    desc:"An automation tool that reads Excel sheets and fills website entry forms automatically — saving hours of manual typing while keeping a human in control of the final submit.",
+    features:["Saved processes & field-mapping templates","Exact row matching — no wrong-row entries","Calculated result values, with warnings","Fills & highlights, human presses Submit"],
+    tags:["Python","Web App","Automation","Excel"],link:null},
+  vocab:{title:"Vocabulary Master",cat:"Android App · Education",cover:"g-teal",mono:"VM",phone:true,status:"Coming Soon",
+    desc:"Learn one word today, speak better tomorrow — a 3,000-word English learning app with pronunciation, flashcards and quizzes.",
+    features:["3,000-word dictionary in 10 categories","Word of the Day with pronunciation","Flashcards with spaced repetition","Quizzes, spelling tests & streaks"],
+    tags:["Kotlin","Jetpack Compose","Room","TextToSpeech","AdMob"],link:null},
+  docu:{title:"DocuTracker",cat:"Web App · Documents",cover:"g-indigo",mono:"DOCU",phone:false,status:"Business System",
+    desc:"A document management system that keeps company documents organized, searchable and controlled — no more lost files or version confusion.",
+    features:["Central, organized document library","Fast search and categorization","Controlled access by user role","Clean dashboard for daily use"],
+    tags:["Web App","Document Management","Search","Access Control"],link:null},
+  challenge:{title:"365 Days Challenge",cat:"Android App · Habits",cover:"g-cyan",mono:"365",phone:true,status:"Coming Soon",
+    desc:"Build better habits and transform your life — a gamified habit app that turns consistency into streaks, XP and badges.",
+    features:["Daily check-ins & 365-day streaks","XP, levels, badges & achievements","Daily challenges","Progress statistics"],
+    tags:["Kotlin","Jetpack Compose","Room","Gamification"],link:null},
+  wordpress:{title:"WordPress & WooCommerce Sites",cat:"Website · WordPress",cover:"g-blue",mono:"WP",phone:false,status:"Client Work",
+    desc:"Custom WordPress websites and WooCommerce stores for clients — designed to look professional and built so owners can manage content themselves.",
+    features:["Custom themes & plugin development","WooCommerce store & payment setup","Responsive, fast & SEO-ready","Google Analytics integration"],
+    tags:["WordPress","WooCommerce","PHP","MySQL","SEO"],link:null},
+  love:{title:"Love Calculator",cat:"Android App · Entertainment",cover:"g-rose",mono:"♥",phone:true,status:"● Live on Google Play",live:true,
+    desc:"A fun, viral-style entertainment app live on Google Play — check compatibility, share your result card and challenge your friends.",
+    features:["Instant compatibility score","Shareable result cards","Challenge-a-friend links","History, themes & daily reminders"],
+    tags:["Kotlin","Jetpack Compose","Share Cards","AdMob"],
+    link:"https://play.google.com/store/apps/details?id=com.riftech.lovecalculator",linkText:"▶ Open on Google Play"},
+  "business-sites":{title:"Business Websites & Landing Pages",cat:"Website · Design & Build",cover:"g-slate",mono:"WEB",phone:false,status:"Client Work",
+    desc:"Responsive company websites and high-converting landing pages for international clients — including pixel-perfect builds from supplied designs and ClickFunnels pages.",
+    features:["Pixel-perfect build from client designs","Fully responsive on all devices","ClickFunnels landing pages","Analytics pixels & tracking setup"],
+    tags:["HTML/CSS","JavaScript","Bootstrap","ClickFunnels"],link:null},
+  emoji:{title:"Emoji Quest",cat:"Android Game · Puzzle",cover:"g-purple",mono:"EQ",phone:true,status:"In Development",
+    desc:"Decode the emojis, solve the mystery! A puzzle game with hundreds of offline levels across 8 categories.",
+    features:["550 offline puzzles, 8 categories","4 difficulty levels","Hints, coins & daily puzzles","Streaks and achievements"],
+    tags:["Kotlin","Jetpack Compose","Room","Game"],link:null},
+  persona:{title:"Persona — Personality Test & Quiz",cat:"Android App · Quiz",cover:"g-orange",mono:"P",phone:true,status:"In Development",
+    desc:"Discover yourself, have fun, share your results — 120 personality and intelligence quizzes with beautiful shareable result cards.",
+    features:["120 quizzes: love, friendship, intelligence, fun","Personality & intelligence scoring","Shareable result cards","History, favorites & daily quiz"],
+    tags:["Kotlin","Jetpack Compose","Room","AdMob"],link:null},
+  fabrica:{title:"FPG Smart Tracker — TV Kiosk",cat:"Android TV · Factory Display",cover:"g-slate",mono:"TV",phone:true,status:"Private System",
+    desc:"A factory line-display app for Android TV — live production boards running in kiosk mode on the factory floor, all day, without touching a remote.",
+    features:["Live production line display boards","Auto-start kiosk mode on boot","Wake-from-standby handling","Configurable display timing"],
+    tags:["Android TV","Kiosk Mode","Live Data","Kotlin"],link:null}
+};
+
+/* Mobile nav */
+var burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',function(){
+  var open=navLinks.classList.toggle('open');
+  burger.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',open);
+});
+navLinks.addEventListener('click',function(e){
+  if(e.target.tagName==='A'){navLinks.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+});
+
+/* Reveal on scroll */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+/* Counters */
+var cio=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting)return;cio.unobserve(en.target);
+    var target=+en.target.getAttribute('data-count'),start=null;
+    function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1600,1);
+      en.target.textContent=Math.round(target*(1-Math.pow(1-p,3))).toLocaleString();
+      if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);});
+
+/* Active nav + back to top */
+var sections=['top','about','services','works','reviews','contact'];
+var navA={};document.querySelectorAll('.nav-links a').forEach(function(a){navA[a.getAttribute('href').slice(1)]=a;});
+var toTop=document.getElementById('toTop');
+window.addEventListener('scroll',function(){
+  toTop.classList.toggle('show',window.scrollY>700);
+  var current='top';
+  sections.forEach(function(id){var el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<=140)current=id;});
+  Object.keys(navA).forEach(function(id){navA[id].classList.toggle('active',id===current);});
+},{passive:true});
+toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+/* Works filter */
+var filterBtns=document.querySelectorAll('.filter-btn');
+var works=document.querySelectorAll('.work');
+var worksNote=document.getElementById('worksNote');
+filterBtns.forEach(function(btn){
+  btn.addEventListener('click',function(){
+    filterBtns.forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    var f=btn.getAttribute('data-filter'),shown=0;
+    works.forEach(function(w){
+      var show=(f==='all'||w.getAttribute('data-cat')===f);
+      w.classList.toggle('hide',!show);
+      if(show){shown++;w.classList.add('in');}
+    });
+    worksNote.textContent = f==='all' ? 'Showing all '+shown+' projects'
+      : f==='web' ? 'Showing '+shown+' websites & web apps'
+      : 'Showing '+shown+' Android apps';
+  });
+});
+
+/* Project modal */
+var backdrop=document.getElementById('modalBackdrop');
+function openProject(id){
+  var p=PROJECTS[id];if(!p)return;
+  var cover=document.getElementById('modalCover');
+  cover.className='modal-cover '+p.cover;
+  var st=document.getElementById('modalStatus');
+  st.textContent=p.status;st.className='status'+(p.live?' live':'');
+  document.getElementById('modalMock').innerHTML = p.phone
+    ? '<span class="mock-phone"><span class="screen"><span class="mono">'+p.mono+'</span></span></span>'
+    : '<span class="mock-web"><span class="bar"><i></i><i></i><i></i></span><span class="body"><span class="mono">'+p.mono+'</span><span class="lines"><span></span><span></span></span></span></span>';
+  document.getElementById('modalCat').textContent=p.cat;
+  document.getElementById('modalTitle').textContent=p.title;
+  document.getElementById('modalDesc').textContent=p.desc;
+  document.getElementById('modalFeatures').innerHTML=p.features.map(function(f){return '<li>'+f+'</li>';}).join('');
+  document.getElementById('modalTags').innerHTML=p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('');
+  var actions='';
+  if(p.link)actions+='<a class="btn btn-primary btn-sm" href="'+p.link+'" target="_blank" rel="noopener">'+p.linkText+'</a>';
+  actions+='<a class="btn btn-ghost btn-sm" href="#contact" id="modalCta">I want something like this →</a>';
+  document.getElementById('modalActions').innerHTML=actions;
+  var cta=document.getElementById('modalCta');
+  cta.addEventListener('click',function(){
+    closeModal();
+    var sel=document.getElementById('fService');
+    sel.value = p.cat.indexOf('Android')===0 ? 'Android App Development'
+      : p.cat.indexOf('Website')===0 ? 'Website Design & Development' : 'Business Web System';
+    document.getElementById('fMsg').value='Hi Rifat, I saw your project "'+p.title+'" and I want something similar. ';
+  });
+  backdrop.classList.add('open');
+  document.body.style.overflow='hidden';
+  document.getElementById('modalClose').focus();
+}
+function closeModal(){backdrop.classList.remove('open');document.body.style.overflow='';}
+works.forEach(function(w){w.addEventListener('click',function(){openProject(w.getAttribute('data-id'));});});
+document.getElementById('modalClose').addEventListener('click',closeModal);
+backdrop.addEventListener('click',function(e){if(e.target===backdrop)closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+/* Reviews arrows */
+var track=document.getElementById('reviewsTrack');
+function scrollReviews(dir){
+  var card=track.querySelector('.review');
+  var w=card?card.getBoundingClientRect().width+20:390;
+  track.scrollBy({left:dir*w,behavior:'smooth'});
+}
+document.getElementById('revPrev').addEventListener('click',function(){scrollReviews(-1);});
+document.getElementById('revNext').addEventListener('click',function(){scrollReviews(1);});
+
+/* Service preselect */
+document.querySelectorAll('[data-service]').forEach(function(a){
+  a.addEventListener('click',function(){
+    var sel=document.getElementById('fService');
+    for(var i=0;i<sel.options.length;i++){
+      if(sel.options[i].text===a.getAttribute('data-service')){sel.selectedIndex=i;break;}
+    }
+  });
+});
+
+/* Contact form */
+function formData(){
+  return {
+    name:document.getElementById('fName').value.trim(),
+    email:document.getElementById('fEmail').value.trim(),
+    service:document.getElementById('fService').value,
+    msg:document.getElementById('fMsg').value.trim()
+  };
+}
+function validate(d){
+  var note=document.getElementById('formNote');
+  if(!d.name||!d.email||!d.msg){note.textContent='⚠️ Please fill your name, email and project details first.';note.style.color='#fca5a5';return false;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){note.textContent='⚠️ Please enter a valid email address.';note.style.color='#fca5a5';return false;}
+  note.style.color='';return true;
+}
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=formData();if(!validate(d))return;
+  var subject=encodeURIComponent('Project enquiry: '+d.service+' — '+d.name);
+  var body=encodeURIComponent('Hi Rifat,\n\n'+d.msg+'\n\nService needed: '+d.service+'\nName: '+d.name+'\nEmail: '+d.email);
+  document.getElementById('formNote').textContent='Opening your email app with the message ready…';
+  window.location.href='mailto:sazzadmannan16@gmail.com?subject='+subject+'&body='+body;
+});
+document.getElementById('waSend').addEventListener('click',function(){
+  var d=formData();if(!validate(d))return;
+  var text=encodeURIComponent('Hi Rifat, I am '+d.name+'. I need: '+d.service+'.\n\n'+d.msg+'\n\nMy email: '+d.email);
+  window.open('https://wa.me/8801872524232?text='+text,'_blank');
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
 </html>
