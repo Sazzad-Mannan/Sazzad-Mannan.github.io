@@ -176,6 +176,7 @@ header{position:fixed;inset:0 0 auto 0;height:var(--header);z-index:100;backgrou
 .mock-phone{display:block;position:relative;z-index:2;width:104px;background:#0a0f1c;border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:9px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
 .mock-phone .screen{border-radius:16px;background:rgba(255,255,255,.10);min-height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 6px;text-align:center}
 .mock-phone .mono{font-family:'Sora',sans-serif;font-weight:800;font-size:1.35rem}
+.mock-phone .screen.shot{padding:0;overflow:hidden;min-height:150px}.mock-phone .screen.shot img{width:100%;height:150px;object-fit:cover;object-position:top}.phone-screen.shot{padding:0;overflow:hidden;position:relative}.phone-screen.shot img{width:100%;height:100%;min-height:330px;object-fit:cover;object-position:top}.phone-screen.shot .play-badge{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.4)}.modal-shot{width:150px;border-radius:20px;border:1px solid rgba(255,255,255,.35);box-shadow:0 20px 40px rgba(0,0,0,.45);position:relative;z-index:2}
 .mock-phone small{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);font-weight:700}
 .status{position:absolute;z-index:3;top:14px;left:14px;padding:6px 13px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(7,11,20,.78);border:1px solid rgba(255,255,255,.3);color:#fff}
 .status.live{color:#6ee7b7;border-color:rgba(110,231,183,.6)}
@@ -337,10 +338,8 @@ footer{border-top:1px solid var(--line);padding:52px 0 96px;background:#05080f}
         </div>
       </div>
       <div class="phone-card">
-        <div class="phone-screen">
-          <div class="app-ic">PE</div>
-          <h3>Pocket Expense Tracker</h3>
-          <p>Budgets · Reports · CSV export</p>
+        <div class="phone-screen shot">
+          <img src="assets/img/pocket-expense.jpg" alt="Pocket Expense Tracker app screenshot">
           <span class="play-badge">▶ Live on Google Play</span>
         </div>
       </div>
@@ -458,7 +457,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 96px;background:#05080f}
 
       <button class="work reveal" data-cat="android" data-id="pocket">
         <span class="cover g-emerald"><span class="status live">● Live on Google Play</span>
-          <span class="mock-phone"><span class="screen"><span class="mono">PE</span><small>Pocket Expense</small></span></span></span>
+          <span class="mock-phone"><span class="screen shot"><img src="assets/img/pocket-expense.jpg" alt="Pocket Expense Tracker screenshot" loading="lazy"></span></span></span>
         <span class="work-body"><span class="work-cat android">Android App · Finance</span><h3>Pocket Expense Tracker</h3>
         <p>Track spending in seconds: budgets, recurring bills, reports &amp; charts, CSV export and Premium themes.</p>
         <span class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Room</span><span class="tag">Play Billing</span></span>
@@ -476,7 +475,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 96px;background:#05080f}
 
       <button class="work reveal" data-cat="android" data-id="zikr">
         <span class="cover g-green"><span class="status soon">Coming Soon</span>
-          <span class="mock-phone"><span class="screen"><span class="mono">DZ</span><small>Daily Zikr</small></span></span></span>
+          <span class="mock-phone"><span class="screen shot"><img src="assets/img/daily-zikr.jpg" alt="Daily Zikr app screenshot" loading="lazy"></span></span></span>
         <span class="work-body"><span class="work-cat android">Android App · Lifestyle</span><h3>Daily Zikr</h3>
         <p>Beautiful digital tasbih with daily targets, history &amp; reports, home-screen widget and Premium upgrade.</p>
         <span class="tags"><span class="tag">Kotlin</span><span class="tag">Compose</span><span class="tag">Widget</span><span class="tag">AdMob</span></span>
@@ -733,7 +732,7 @@ var PROJECTS = {
     desc:"A complete fleet management system built for a corporate transport operation — replacing spreadsheets with one secure, role-based web system used every day.",
     features:["Vehicles, drivers & owners with full profiles and documents","Trips, fuel, maintenance & service scheduling","Company-wise access control and user permissions","Dashboards, reports and print-ready pages"],
     tags:["PHP","MySQL","Bootstrap","Reports","Role-Based Access"],link:null},
-  pocket:{title:"Pocket Expense Tracker",cat:"Android App · Finance",cover:"g-emerald",mono:"PE",phone:true,status:"● Live on Google Play",live:true,
+  pocket:{title:"Pocket Expense Tracker",cat:"Android App · Finance",cover:"g-emerald",mono:"PE",phone:true,img:"assets/img/pocket-expense.jpg",status:"● Live on Google Play",live:true,
     desc:"A production Android finance app published on Google Play. Track income and expenses in seconds and see exactly where your money goes.",
     features:["Dashboard, transactions & categories","Monthly budgets and recurring bills","Reports & charts with CSV export","Premium subscription via Google Play Billing"],
     tags:["Kotlin","Jetpack Compose","Room","MVVM","AdMob","Play Billing"],
@@ -742,7 +741,7 @@ var PROJECTS = {
     desc:"A garments-industry system for tracking buyer samples from card entry to delivery, with team-wise access so every department sees exactly its own work.",
     features:["Fast sample card entry with smart autocomplete","Team, role & buyer based access control","Search, dashboards and status tracking","Print-ready reports and labels"],
     tags:["PHP","MySQL","JavaScript","Team Access","Print Reports"],link:null},
-  zikr:{title:"Daily Zikr",cat:"Android App · Lifestyle",cover:"g-green",mono:"DZ",phone:true,status:"Coming Soon",
+  zikr:{title:"Daily Zikr",cat:"Android App · Lifestyle",cover:"g-green",mono:"DZ",phone:true,img:"assets/img/daily-zikr.jpg",status:"Coming Soon",
     desc:"A calm, beautiful digital tasbih app for daily dhikr — with targets, history and a home-screen widget for one-tap counting.",
     features:["Tasbih counter with daily targets","History, reports & streaks","Home-screen widget","Premium upgrade, ads for free users"],
     tags:["Kotlin","Jetpack Compose","Room","Widget","AdMob"],link:null},
@@ -860,7 +859,9 @@ function openProject(id){
   cover.className='modal-cover '+p.cover;
   var st=document.getElementById('modalStatus');
   st.textContent=p.status;st.className='status'+(p.live?' live':'');
-  document.getElementById('modalMock').innerHTML = p.phone
+  document.getElementById('modalMock').innerHTML = p.img
+    ? '<img class="modal-shot" src="'+p.img+'" alt="'+p.title+' screenshot">'
+    : p.phone
     ? '<span class="mock-phone"><span class="screen"><span class="mono">'+p.mono+'</span></span></span>'
     : '<span class="mock-web"><span class="bar"><i></i><i></i><i></i></span><span class="body"><span class="mono">'+p.mono+'</span><span class="lines"><span></span><span></span></span></span></span>';
   document.getElementById('modalCat').textContent=p.cat;
